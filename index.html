@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلتي الحلم إلى الحج – معرض تكنولوجيا المعلومات التفاعلي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --gold-dark: #8B6914;
+  --ivory: #FFF8E7;
+  --black: #0A0A0F;
+  --deep: #080B12;
+  --emerald: #1A5C3A;
+  --emerald-light: #2E8B57;
+  --emerald-glow: #00FF88;
+  --white: #FFFFFF;
+  --glass: rgba(255,255,255,0.07);
+  --glass-border: rgba(201,168,76,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--ivory);
+  font-family: 'Amiri', serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ===================== STARS CANVAS ===================== */
+#stars-canvas {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:0;
+}
+
+/* ===================== LOADING SCREEN ===================== */
+#loading-screen {
+  position:fixed; inset:0; z-index:9999;
+  background: radial-gradient(ellipse at center, #0d1b2a 0%, #050810 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition: opacity 1s ease;
+}
+
+.loading-crescent {
+  width:120px; height:120px; position:relative; margin-bottom:30px;
+  animation: crescentFloat 3s ease-in-out infinite;
+}
+
+.loading-crescent svg { filter: drop-shadow(0 0 20px var(--gold)); }
+
+@keyframes crescentFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.loading-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  color: var(--gold-light);
+  text-align:center;
+  text-shadow: 0 0 30px var(--gold);
+  letter-spacing:0.1em;
+  margin-bottom:10px;
+}
+
+.loading-subtitle {
+  font-family: 'Amiri', serif;
+  font-size:1.2rem;
+  color: rgba(201,168,76,0.7);
+  margin-bottom:40px;
+  letter-spacing:0.2em;
+}
+
+.loading-bar-wrap {
+  width:300px; height:4px;
+  background: rgba(201,168,76,0.2);
+  border-radius:10px; overflow:hidden;
+}
+
+.loading-bar {
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  border-radius:10px;
+  animation: loadProgress 2.5s ease forwards;
+  box-shadow: 0 0 10px var(--gold);
+}
+
+@keyframes loadProgress {
+  0% { width:0%; }
+  100% { width:100%; }
+}
+
+.loading-stars {
+  position:absolute; inset:0; pointer-events:none;
+}
+
+/* ===================== SECTIONS ===================== */
+.section {
+  min-height:100vh; position:relative; z-index:1;
+  padding:60px 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+
+/* ===================== WELCOME SECTION ===================== */
+#welcome {
+  background: radial-gradient(ellipse at 50% 80%, rgba(26,92,58,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at center, #0d1b2a 0%, #050810 100%);
+  overflow:hidden;
+}
+
+.kaaba-silhouette {
+  width:min(340px,80vw); margin:0 auto 30px;
+  position:relative;
+  animation: kaabaGlow 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.4));
+}
+
+@keyframes kaabaGlow {
+  0%,100% { filter: drop-shadow(0 0 30px rgba(201,168,76,0.3)); }
+  50% { filter: drop-shadow(0 0 60px rgba(201,168,76,0.7)); }
+}
+
+.welcome-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem,5vw,4rem);
+  color: var(--gold-light);
+  text-align:center;
+  text-shadow: 0 0 40px var(--gold), 0 2px 4px rgba(0,0,0,0.8);
+  margin-bottom:10px;
+  letter-spacing:0.05em;
+}
+
+.welcome-arabic {
+  font-family:'Amiri', serif;
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  color: var(--gold);
+  text-align:center;
+  direction:rtl;
+  margin-bottom:30px;
+  opacity:0.8;
+}
+
+.btn-glow {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  color: var(--black);
+  border:none; padding:18px 50px;
+  font-family:'Cinzel Decorative', serif;
+  font-size:1.1rem; font-weight:700;
+  border-radius:50px; cursor:pointer;
+  position:relative; overflow:hidden;
+  box-shadow: 0 0 30px rgba(201,168,76,0.5), 0 4px 20px rgba(0,0,0,0.5);
+  transition: all 0.3s;
+  letter-spacing:0.1em;
+  animation: btnPulse 2s ease-in-out infinite;
+}
+
+.btn-glow::before {
+  content:''; position:absolute; inset:-2px;
+  background: linear-gradient(135deg, var(--gold-light), transparent, var(--gold-light));
+  border-radius:52px; z-index:-1;
+  animation: borderSpin 3s linear infinite;
+}
+
+@keyframes btnPulse {
+  0%,100% { transform:scale(1); box-shadow: 0 0 30px rgba(201,168,76,0.5); }
+  50% { transform:scale(1.03); box-shadow: 0 0 50px rgba(201,168,76,0.8); }
+}
+
+.btn-glow:hover { transform:scale(1.05); }
+
+.floating-particles {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  width:4px; height:4px;
+  background: var(--gold);
+  border-radius:50%;
+  animation: particleFloat linear infinite;
+  opacity:0;
+}
+
+@keyframes particleFloat {
+  0% { transform:translateY(100vh) rotate(0deg); opacity:0; }
+  10% { opacity:0.8; }
+  90% { opacity:0.8; }
+  100% { transform:translateY(-100px) rotate(720deg); opacity:0; }
+}
+
+/* ===================== LANTERNS ===================== */
+.lantern {
+  position:fixed; top:-80px; pointer-events:none; z-index:2;
+  animation: lanternSway linear infinite;
+  opacity:0.6;
+}
+
+@keyframes lanternSway {
+  0% { transform:translateX(-100px) rotate(-5deg); }
+  25% { transform:translateX(0px) rotate(5deg); }
+  50% { transform:translateX(100px) rotate(-5deg); }
+  75% { transform:translateX(0px) rotate(5deg); }
+  100% { transform:translateX(-100px) rotate(-5deg); }
+}
+
+/* ===================== NAV ===================== */
+#main-nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(5,8,16,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  transform:translateY(-100%);
+  transition: transform 0.5s ease;
+}
+
+#main-nav.visible { transform:translateY(0); }
+
+.nav-logo {
+  font-family:'Cinzel Decorative', serif;
+  color: var(--gold); font-size:0.9rem;
+  letter-spacing:0.1em;
+}
+
+.nav-links {
+  display:flex; gap:5px; flex-wrap:wrap;
+}
+
+.nav-link {
+  color: rgba(201,168,76,0.7);
+  border:none; background:none;
+  font-family:'Cormorant Garamond', serif;
+  font-size:0.85rem; cursor:pointer;
+  padding:5px 10px; border-radius:20px;
+  transition:all 0.3s;
+  white-space:nowrap;
+}
+
+.nav-link:hover {
+  color: var(--gold-light);
+  background: rgba(201,168,76,0.1);
+}
+
+/* ===================== GLASS CARD ===================== */
+.glass-card {
+  background: var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  backdrop-filter:blur(20px);
+  padding:30px;
+  position:relative;
+  overflow:hidden;
+}
+
+.glass-card::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+/* ===================== SECTION TITLES ===================== */
+.section-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size:clamp(1.5rem,4vw,3rem);
+  color: var(--gold-light);
+  text-align:center;
+  margin-bottom:10px;
+  text-shadow: 0 0 20px var(--gold);
+}
+
+.section-subtitle {
+  font-family:'Amiri', serif;
+  font-size:1.2rem;
+  color:rgba(201,168,76,0.6);
+  text-align:center;
+  margin-bottom:40px;
+  letter-spacing:0.1em;
+}
+
+.divider {
+  display:flex; align-items:center; gap:15px;
+  margin:0 auto 40px; max-width:400px;
+}
+
+.divider-line {
+  flex:1; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-icon {
+  color:var(--gold); font-size:1.2rem;
+}
+
+/* ===================== PASSPORT ===================== */
+#passport {
+  background: radial-gradient(ellipse at top, rgba(26,92,58,0.2) 0%, transparent 50%),
+              var(--deep);
+}
+
+.passport-input-wrap {
+  display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap; justify-content:center;
+}
+
+.passport-input {
+  background: rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);
+  border-radius:50px; padding:14px 25px;
+  color: var(--ivory);
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.1rem;
+  outline:none; width:280px;
+  transition:all 0.3s;
+}
+
+.passport-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+}
+
+.passport-card {
+  width:min(380px,90vw);
+  background: linear-gradient(135deg, #1a1200 0%, #2d2000 50%, #1a1200 100%);
+  border:2px solid var(--gold);
+  border-radius:16px; padding:25px;
+  position:relative; overflow:hidden;
+  box-shadow: 0 0 40px rgba(201,168,76,0.3), inset 0 0 40px rgba(0,0,0,0.5);
+  animation: passportReveal 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  transform: scale(0.5) rotateY(90deg);
+  opacity:0;
+}
+
+@keyframes passportReveal {
+  to { transform:scale(1) rotateY(0deg); opacity:1; }
+}
+
+.passport-pattern {
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 10px),
+                    repeating-linear-gradient(-45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 10px);
+  pointer-events:none;
+}
+
+.passport-header {
+  text-align:center; margin-bottom:20px;
+  border-bottom:1px solid rgba(201,168,76,0.3);
+  padding-bottom:15px;
+}
+
+.passport-country {
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.7rem; color:var(--gold);
+  letter-spacing:0.3em; margin-bottom:5px;
+}
+
+.passport-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size:1.1rem; color:var(--gold-light);
+}
+
+.passport-photo-area {
+  width:80px; height:80px;
+  border:2px solid var(--gold);
+  border-radius:8px;
+  background: linear-gradient(135deg, var(--emerald), #0d3320);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem; float:left; margin-right:15px;
+}
+
+.passport-details { overflow:hidden; }
+.passport-name-label {
+  font-size:0.65rem; color:rgba(201,168,76,0.6);
+  letter-spacing:0.2em; text-transform:uppercase;
+}
+.passport-name-val {
+  font-family:'Cinzel Decorative', serif;
+  font-size:1rem; color:var(--gold-light);
+  margin-bottom:8px;
+}
+.passport-status {
+  font-family:'Amiri', serif;
+  font-size:0.9rem; color:var(--emerald-light);
+  margin-bottom:5px;
+}
+.passport-year {
+  font-size:0.8rem; color:rgba(201,168,76,0.6);
+}
+
+.passport-qr {
+  clear:both; margin-top:15px; padding-top:15px;
+  border-top:1px solid rgba(201,168,76,0.3);
+  display:flex; align-items:center; gap:15px;
+}
+
+.qr-visual {
+  width:60px; height:60px;
+  background: var(--ivory);
+  border-radius:4px; padding:4px;
+  display:grid; grid-template-columns:repeat(7,1fr); gap:1px;
+}
+
+.qr-cell { border-radius:1px; }
+
+.passport-mrz {
+  font-family:monospace; font-size:0.55rem;
+  color:rgba(201,168,76,0.4); letter-spacing:0.05em;
+  line-height:1.5;
+}
+
+/* ===================== JOURNEY MAP ===================== */
+#journey-map {
+  background: radial-gradient(ellipse at bottom, rgba(201,168,76,0.05) 0%, transparent 50%),
+              var(--deep);
+}
+
+.map-container {
+  width:min(800px,95vw);
+  position:relative;
+}
+
+.hajj-map-svg {
+  width:100%; filter: drop-shadow(0 0 20px rgba(201,168,76,0.1));
+}
+
+.map-stop {
+  cursor:pointer;
+  transition: all 0.3s;
+}
+
+.map-stop:hover .stop-circle { r:22; filter:drop-shadow(0 0 10px var(--gold)); }
+.map-stop:hover .stop-label { fill: var(--gold-light); }
+
+/* ===================== POPUP ===================== */
+.popup-overlay {
+  position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(10px);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:20px;
+  padding-top:5vh;
+  overflow-y:auto;
+  opacity:0; pointer-events:none;
+  transition: opacity 0.3s;
+}
+
+.popup-overlay.active { opacity:1; pointer-events:all; }
+
+.popup-box {
+  background: linear-gradient(135deg, #0d1520, #091018);
+  border:1px solid var(--gold);
+  border-radius:24px;
+  padding:35px;
+  max-width:520px; width:100%;
+  max-height:85vh;
+  overflow-y:auto;
+  position:relative;
+  box-shadow: 0 0 60px rgba(201,168,76,0.2);
+  transform: scale(0.8) translateY(30px);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.popup-overlay.active .popup-box { transform: scale(1) translateY(0); }
+
+.popup-close {
+  position:absolute; top:15px; right:15px;
+  background:none; border:none;
+  color:var(--gold); font-size:1.5rem;
+  cursor:pointer; transition:transform 0.3s;
+}
+
+.popup-close:hover { transform:rotate(90deg); }
+
+.popup-icon { font-size:3rem; text-align:center; margin-bottom:15px; }
+
+.popup-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size:1.4rem; color:var(--gold-light);
+  text-align:center; margin-bottom:8px;
+}
+
+.popup-arabic {
+  font-family:'Amiri', serif;
+  font-size:1.3rem; color:var(--gold);
+  text-align:center; direction:rtl;
+  margin-bottom:15px; opacity:0.8;
+}
+
+.popup-desc {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.05rem; color:var(--ivory);
+  line-height:1.7; text-align:center;
+  margin-bottom:20px;
+}
+
+.popup-dua {
+  background: rgba(201,168,76,0.07);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:12px; padding:15px;
+  font-family:'Amiri', serif;
+  font-size:1rem; color:var(--gold);
+  text-align:center; direction:rtl;
+  line-height:1.8;
+}
+
+/* ===================== TAWAF SIMULATOR ===================== */
+#tawaf {
+  background: radial-gradient(ellipse at center, rgba(26,92,58,0.15) 0%, transparent 60%),
+              var(--deep);
+}
+
+.tawaf-arena {
+  position:relative;
+  width:min(420px,90vw); height:min(420px,90vw);
+  margin:0 auto 30px;
+}
+
+.tawaf-track {
+  position:absolute; inset:0;
+  border-radius:50%;
+  border:2px dashed rgba(201,168,76,0.2);
+}
+
+.tawaf-outer-glow {
+  position:absolute; inset:-10px;
+  border-radius:50%;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(201,168,76,0.05) 100%);
+  animation: outerGlow 3s ease-in-out infinite;
+}
+
+@keyframes outerGlow {
+  0%,100% { opacity:0.5; }
+  50% { opacity:1; }
+}
+
+.kaaba-3d {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:35%; height:35%;
+}
+
+.kaaba-3d svg { width:100%; height:100%; }
+
+.pilgrim {
+  position:absolute;
+  width:36px; height:36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem;
+  box-shadow: 0 0 15px rgba(201,168,76,0.6);
+  transform-origin:center;
+  transition: all 0.8s ease;
+  border:2px solid var(--gold-light);
+}
+
+.tawaf-counter {
+  text-align:center; margin-bottom:20px;
+}
+
+.tawaf-rounds {
+  font-family:'Cinzel Decorative', serif;
+  font-size:3rem; color:var(--gold-light);
+  text-shadow: 0 0 20px var(--gold);
+  line-height:1;
+}
+
+.tawaf-label {
+  font-size:0.9rem; color:rgba(201,168,76,0.6);
+  letter-spacing:0.2em;
+}
+
+.round-dots {
+  display:flex; gap:8px; justify-content:center; margin:15px 0;
+}
+
+.round-dot {
+  width:14px; height:14px; border-radius:50%;
+  border:2px solid rgba(201,168,76,0.4);
+  transition:all 0.5s;
+}
+
+.round-dot.done {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* ===================== SA'I ===================== */
+#sai {
+  background: radial-gradient(ellipse at top right, rgba(139,105,20,0.1) 0%, transparent 50%),
+              var(--deep);
+}
+
+.sai-path {
+  width:min(700px,95vw); position:relative; margin:0 auto 30px;
+}
+
+.sai-track {
+  height:120px; background: rgba(201,168,76,0.05);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:60px; position:relative;
+  overflow:visible; margin:20px 0;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+.sai-hill {
+  position:absolute; top:-25px;
+  width:90px; height:80px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  z-index:2;
+}
+
+.sai-hill-name {
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.75rem; color:var(--gold);
+  text-align:center; margin-top:5px;
+}
+
+.safa { left:-10px; }
+.marwa { right:-10px; }
+
+.sai-walker {
+  position:absolute; top:50%;
+  transform:translateY(-50%);
+  font-size:1.8rem;
+  transition: left 1.5s ease-in-out, transform 0.3s;
+  filter: drop-shadow(0 0 8px var(--gold));
+  z-index:3;
+}
+
+.sai-footprints {
+  position:absolute; bottom:15px; left:0; right:0;
+  height:20px; overflow:hidden;
+}
+
+.footprint {
+  position:absolute; font-size:0.7rem;
+  animation: footprintFade 2s ease forwards;
+  opacity:0;
+  color:rgba(201,168,76,0.5);
+}
+
+@keyframes footprintFade {
+  0% { opacity:0; transform:scale(0); }
+  20% { opacity:0.8; transform:scale(1); }
+  100% { opacity:0; }
+}
+
+.sai-progress-wrap {
+  margin-top:15px;
+}
+
+.sai-progress-bar-bg {
+  height:8px; background:rgba(255,255,255,0.05);
+  border-radius:10px; overflow:hidden;
+  border:1px solid rgba(201,168,76,0.2);
+}
+
+.sai-progress-fill {
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  border-radius:10px; transition:width 0.5s;
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.sai-story {
+  background: rgba(201,168,76,0.05);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:16px; padding:20px;
+  margin-top:20px;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.05rem; line-height:1.7;
+  color:var(--ivory);
+  text-align:center;
+}
+
+/* ===================== JAMARAT GAME ===================== */
+#jamarat {
+  background: radial-gradient(ellipse at bottom, rgba(139,20,20,0.1) 0%, transparent 50%),
+              var(--deep);
+}
+
+.jamarat-arena {
+  width:min(700px,95vw); margin:0 auto;
+  position:relative; user-select:none;
+}
+
+.pillars-row {
+  display:flex; gap:20px; justify-content:center;
+  margin-bottom:40px; flex-wrap:wrap;
+}
+
+.pillar {
+  width:80px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  position:relative;
+}
+
+.pillar-body {
+  width:60px;
+  background: linear-gradient(180deg, #c0c0c0, #909090, #c0c0c0);
+  border-radius:8px 8px 4px 4px;
+  position:relative; overflow:hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 2px 0 rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+
+.pillar-top { height:20px; }
+.pillar-mid { height:60px; }
+.pillar-base {
+  height:15px; width:80px;
+  background: linear-gradient(90deg, #808080, #a0a0a0, #808080);
+  border-radius:4px;
+}
+
+.pillar-label {
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.6rem; color:rgba(201,168,76,0.7);
+  text-align:center; letter-spacing:0.1em;
+}
+
+.pillar-hit-count {
+  position:absolute; top:-8px; right:-8px;
+  width:22px; height:22px;
+  background: var(--gold);
+  border-radius:50%; color:var(--black);
+  font-size:0.65rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity 0.3s;
+}
+
+.pillar.hit .pillar-hit-count { opacity:1; }
+.pillar.hit .pillar-body { box-shadow: 0 0 20px rgba(201,168,76,0.5); }
+
+.stones-area {
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.stone {
+  width:44px; height:44px;
+  background: radial-gradient(ellipse at 35% 35%, #888, #333);
+  border-radius:50%; cursor:grab;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.5), inset -2px -2px 5px rgba(0,0,0,0.3);
+  position:relative; z-index:10;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size:0; border:1px solid rgba(255,255,255,0.1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.stone:hover { transform:scale(1.1); box-shadow: 0 0 15px rgba(201,168,76,0.3); }
+.stone.thrown { display:none; }
+
+.flying-stone {
+  position:fixed; z-index:999;
+  width:36px; height:36px;
+  background: radial-gradient(ellipse at 35% 35%, #888, #333);
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.5);
+}
+
+.jamarat-score {
+  text-align:center;
+}
+
+.score-display {
+  font-family:'Cinzel Decorative', serif;
+  font-size:2.5rem; color:var(--gold-light);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.score-label {
+  font-size:0.8rem; color:rgba(201,168,76,0.6);
+  letter-spacing:0.2em;
+}
+
+/* ===================== DUA WALL ===================== */
+#dua-wall {
+  background: radial-gradient(ellipse at center, rgba(26,92,58,0.2) 0%, transparent 60%),
+              var(--deep);
+  overflow:hidden;
+}
+
+.dua-input-area {
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+  margin-bottom:30px; width:min(600px,95vw);
+}
+
+.dua-input {
+  flex:1; min-width:200px;
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  border-radius:50px; padding:14px 25px;
+  color:var(--ivory);
+  font-family:'Amiri', serif;
+  font-size:1rem; outline:none;
+  transition:all 0.3s;
+}
+
+.dua-input:focus {
+  border-color:var(--gold);
+  box-shadow: 0 0 20px rgba(201,168,76,0.15);
+}
+
+.dua-kaaba-scene {
+  position:relative; width:min(500px,90vw); height:300px;
+  margin:0 auto;
+}
+
+.dua-kaaba-svg {
+  position:absolute; bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:120px; opacity:0.8;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+}
+
+.floating-dua {
+  position:absolute;
+  font-family:'Amiri', serif;
+  font-size:0.95rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 10px var(--gold);
+  white-space:nowrap;
+  animation: duaFloat 6s ease-in-out forwards;
+  pointer-events:none;
+  direction: rtl;
+}
+
+@keyframes duaFloat {
+  0% { transform:translateY(0) scale(0.5); opacity:0; }
+  15% { opacity:1; transform:translateY(-20px) scale(1); }
+  85% { opacity:0.8; }
+  100% { transform:translateY(-200px) scale(0.8) rotate(5deg); opacity:0; }
+}
+
+/* ===================== QR CHALLENGE ===================== */
+#qr-challenge {
+  background: var(--deep);
+}
+
+.qr-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap:20px;
+  width:min(800px,95vw);
+}
+
+.qr-card {
+  background: var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px; padding:25px;
+  text-align:center; cursor:pointer;
+  transition:all 0.3s;
+  position:relative; overflow:hidden;
+}
+
+.qr-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-5px);
+  box-shadow: 0 10px 40px rgba(201,168,76,0.2);
+}
+
+.qr-card::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  pointer-events:none;
+}
+
+.qr-code-visual {
+  width:80px; height:80px; margin:0 auto 15px;
+  background: var(--ivory); border-radius:8px; padding:6px;
+  display:grid; grid-template-columns:repeat(8,1fr); gap:1px;
+}
+
+.qr-pixel { border-radius:1px; }
+
+.qr-card-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.85rem; color:var(--gold);
+  margin-bottom:5px;
+}
+
+.qr-card-desc {
+  font-size:0.85rem; color:rgba(255,255,255,0.5);
+  line-height:1.4;
+}
+
+/* ===================== PHOTO BOOTH ===================== */
+#photo-booth {
+  background: radial-gradient(ellipse at bottom, rgba(26,92,58,0.15) 0%, transparent 50%),
+              var(--deep);
+}
+
+.photo-frame {
+  position:relative;
+  width:min(400px,90vw);
+  margin:0 auto;
+}
+
+.photo-frame-border {
+  position:absolute; inset:0;
+  border:8px solid transparent;
+  border-image: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold)) 1;
+  pointer-events:none; z-index:10;
+  border-radius:12px;
+}
+
+.photo-inner {
+  background: linear-gradient(180deg, #0d1520 0%, #091018 60%, #0d2015 100%);
+  border-radius:12px; overflow:hidden;
+  padding:20px;
+  border:2px solid var(--gold);
+}
+
+.photo-kaaba-bg {
+  width:100%; height:180px;
+  position:relative; overflow:hidden;
+  border-radius:8px; margin-bottom:15px;
+  background: radial-gradient(ellipse at bottom, rgba(26,92,58,0.4) 0%, #050810 100%);
+  display:flex; align-items:flex-end; justify-content:center;
+}
+
+.photo-camera-area {
+  width:100%; height:200px;
+  background: rgba(0,0,0,0.3);
+  border-radius:8px; margin-bottom:15px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  border:1px solid rgba(201,168,76,0.2);
+}
+
+.photo-camera-area video {
+  width:100%; height:100%; object-fit:cover;
+}
+
+.photo-overlay-text {
+  position:absolute; bottom:0; left:0; right:0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding:15px; text-align:center;
+}
+
+.photo-title-text {
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.9rem; color:var(--gold-light);
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.photo-buttons {
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+}
+
+.btn-secondary {
+  background: rgba(201,168,76,0.1);
+  border:1px solid var(--glass-border);
+  color:var(--gold); padding:12px 25px;
+  border-radius:50px; cursor:pointer;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1rem; transition:all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: rgba(201,168,76,0.2);
+  border-color:var(--gold);
+  box-shadow: 0 0 15px rgba(201,168,76,0.2);
+}
+
+/* ===================== CERTIFICATE ===================== */
+#certificate-section {
+  background: radial-gradient(ellipse at top, rgba(201,168,76,0.08) 0%, transparent 50%),
+              var(--deep);
+}
+
+.cert-display {
+  width:min(650px,95vw);
+  background: linear-gradient(135deg, #12100a, #1e1900, #12100a);
+  border:3px solid var(--gold);
+  border-radius:16px; padding:40px 35px;
+  text-align:center; position:relative;
+  box-shadow: 0 0 60px rgba(201,168,76,0.2), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+.cert-corner {
+  position:absolute;
+  width:60px; height:60px;
+  font-size:1.5rem;
+  color: var(--gold);
+  opacity:0.5;
+}
+
+.cert-corner.tl { top:10px; left:10px; }
+.cert-corner.tr { top:10px; right:10px; }
+.cert-corner.bl { bottom:10px; left:10px; }
+.cert-corner.br { bottom:10px; right:10px; }
+
+.cert-logo {
+  font-size:3rem; margin-bottom:10px;
+}
+
+.cert-issued {
+  font-size:0.8rem; color:rgba(201,168,76,0.5);
+  letter-spacing:0.3em; margin-bottom:10px;
+}
+
+.cert-main-title {
+  font-family:'Cinzel Decorative', serif;
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  color:var(--gold-light);
+  text-shadow: 0 0 20px var(--gold);
+  margin-bottom:10px;
+}
+
+.cert-name {
+  font-family:'Cinzel Decorative', serif;
+  font-size:clamp(1.8rem,5vw,3.5rem);
+  color:var(--ivory);
+  margin-bottom:10px;
+  min-height:60px;
+}
+
+.cert-body {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.05rem; color:rgba(255,255,255,0.7);
+  line-height:1.7; margin-bottom:20px;
+}
+
+.cert-seal {
+  width:80px; height:80px; margin:10px auto;
+  border-radius:50%;
+  background: radial-gradient(ellipse at center, var(--gold-dark), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem;
+  box-shadow: 0 0 20px rgba(201,168,76,0.5);
+  border:3px solid var(--gold-light);
+}
+
+.cert-divider {
+  width:60%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin:15px auto;
+}
+
+.cert-footer {
+  font-size:0.75rem; color:rgba(201,168,76,0.4);
+  letter-spacing:0.2em;
+}
+
+/* ===================== CONFETTI ===================== */
+.confetti-piece {
+  position:fixed; z-index:9998;
+  width:8px; height:8px;
+  border-radius:2px;
+  pointer-events:none;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform:translateY(-10px) rotate(0deg); opacity:1; }
+  100% { transform:translateY(100vh) rotate(720deg); opacity:0; }
+}
+
+/* ===================== CELEBRATION ===================== */
+.celebration-overlay {
+  position:fixed; inset:0; z-index:990;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  opacity:0; pointer-events:none;
+  transition:opacity 0.5s;
+}
+
+.celebration-overlay.active { opacity:1; pointer-events:all; }
+
+.celebration-text {
+  font-family:'Cinzel Decorative', serif;
+  font-size:clamp(2rem,6vw,4rem);
+  color:var(--gold-light);
+  text-shadow: 0 0 40px var(--gold);
+  text-align:center;
+  animation: celebPulse 1s ease-in-out infinite;
+}
+
+@keyframes celebPulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.05); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { 
+    box-shadow: 0 0 20px var(--gold), inset 0 0 20px rgba(201,168,76,0.2);
+  }
+  50% { 
+    box-shadow: 0 0 50px var(--gold), inset 0 0 50px rgba(201,168,76,0.4);
+  }
+}
+
+/* ===================== QUIZ ===================== */
+.quiz-question {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.2rem; color:var(--ivory);
+  text-align:center; margin-bottom:20px;
+  line-height:1.5;
+}
+
+.quiz-options {
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.quiz-option {
+  background: rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:12px; padding:12px 20px;
+  color:var(--ivory); cursor:pointer;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1rem; text-align:left;
+  transition:all 0.3s;
+}
+
+.quiz-option:hover { border-color:var(--gold); background:rgba(201,168,76,0.1); }
+.quiz-option.correct { background:rgba(46,139,87,0.3); border-color:var(--emerald-light); color:#90EE90; }
+.quiz-option.wrong { background:rgba(139,30,30,0.3); border-color:#8B1E1E; color:#FF9090; }
+
+/* ===================== GEOMETRIC PATTERN ===================== */
+.geo-pattern {
+  position:absolute; inset:0; pointer-events:none; opacity:0.03;
+  background-image:
+    repeating-linear-gradient(60deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(-60deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(0deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px);
+}
+
+/* ===================== SCROLLED INDICATOR ===================== */
+.scroll-indicator {
+  position:fixed; bottom:30px; right:30px; z-index:50;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+}
+
+.scroll-dot {
+  width:8px; height:8px; border-radius:50%;
+  background: rgba(201,168,76,0.3);
+  transition:all 0.3s;
+}
+
+.scroll-dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  transform:scale(1.3);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+  .nav-links { display:none; }
+  .pillars-row { gap:10px; }
+  .pillar-body { width:45px; }
+  .pillar { width:60px; }
+  .stone { width:36px; height:36px; }
+}
+
+/* ===================== SUMOU BADGE ===================== */
+@keyframes sumouPulse {
+  0%,100% { box-shadow: 0 0 18px rgba(201,168,76,0.15), inset 0 0 12px rgba(201,168,76,0.05); }
+  50%      { box-shadow: 0 0 38px rgba(201,168,76,0.40), inset 0 0 22px rgba(201,168,76,0.12); }
+}
+@keyframes sumouShimmer {
+  0%   { transform: translateX(-100%); }
+  60%,100% { transform: translateX(200%); }
+}
+@keyframes sumouTextShine {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ===================== UTIL ===================== */
+.hidden { display:none !important; }
+.text-center { text-align:center; }
+.mt-20 { margin-top:20px; }
+.mt-10 { margin-top:10px; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color:var(--black); border:none;
+  padding:14px 35px; border-radius:50px;
+  font-family:'Cinzel Decorative', serif;
+  font-size:0.9rem; cursor:pointer;
+  transition:all 0.3s;
+  box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+
+.btn-gold:hover {
+  transform:translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201,168,76,0.5);
+}
+
+.emoji-large { font-size:2.5rem; }
+
+.achievement-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(201,168,76,0.1);
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:50px; padding:8px 18px;
+  font-size:0.85rem; color:var(--gold);
+  margin:5px;
+}
+
+/* ===================== MADRASAT ALSUMOU HEADING ===================== */
+@keyframes sumouBlink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.3; }
+}
+@keyframes sumouGlowPulse {
+  0%, 100% { text-shadow: 0 0 20px #C9A84C, 0 0 40px #C9A84C, 0 0 60px #F0D080, 0 0 80px #C9A84C; }
+  50% { text-shadow: 0 0 40px #F0D080, 0 0 80px #F0D080, 0 0 120px #C9A84C, 0 0 160px #8B6914; }
+}
+@keyframes sumouShimmerSweep {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes sparkleFloat {
+  0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; transform: translateY(-10px) scale(1) rotate(90deg); }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(-60px) scale(0.3) rotate(360deg); opacity: 0; }
+}
+@keyframes sparkleOrbit {
+  0% { transform: rotate(0deg) translateX(80px) rotate(0deg); opacity: 0.6; }
+  100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); opacity: 0.6; }
+}
+.sumou-heading-wrapper {
+  position: relative;
+  text-align: center;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sumou-heading-text {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #8B6914 0%, #C9A84C 25%, #F0D080 50%, #C9A84C 75%, #8B6914 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: sumouShimmerSweep 3s linear infinite, sumouBlink 4s ease-in-out infinite;
+  letter-spacing: 0.15em;
+  position: relative;
+  z-index: 2;
+}
+.sumou-heading-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(201,168,76,0.8), 0 0 60px rgba(201,168,76,0.4);
+  animation: sumouGlowPulse 2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+.sumou-sparkles {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  z-index: 3;
+}
+.sumou-sparkle {
+  position: absolute;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  animation: sparkleFloat linear infinite;
+  filter: drop-shadow(0 0 4px var(--gold));
+}
+.sumou-divider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  width: min(400px, 90vw);
+}
+.sumou-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+</style>
+</head>
+<body>
+
+<!-- STARS CANVAS -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-stars" id="loading-star-container"></div>
+  <div class="loading-crescent">
+    <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonGrad" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#F0D080"/>
+          <stop offset="100%" stop-color="#C9A84C"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="45" fill="url(#moonGrad)"/>
+      <circle cx="78" cy="48" r="38" fill="#050810"/>
+      <circle cx="85" cy="38" r="4" fill="#F0D080" opacity="0.9"/>
+      <circle cx="100" cy="55" r="2.5" fill="#F0D080" opacity="0.7"/>
+      <circle cx="75" cy="25" r="2" fill="#F0D080" opacity="0.8"/>
+    </svg>
+  </div>
+  <div class="loading-title">🕋 رحلة الحلم إلى الحج</div>
+  <div class="loading-subtitle">لبيك اللهم لبيك</div>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar"></div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">🕋 رحلة الحج</div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollToSection('welcome')">🏠 الرئيسية</button>
+    <button class="nav-link" onclick="scrollToSection('passport')">📘 جواز السفر</button>
+    <button class="nav-link" onclick="scrollToSection('journey-map')">🗺️ الخريطة</button>
+    <button class="nav-link" onclick="scrollToSection('tawaf')">🔄 الطواف</button>
+    <button class="nav-link" onclick="scrollToSection('sai')">🚶 السعي</button>
+    <button class="nav-link" onclick="scrollToSection('jamarat')">🪨 الجمرات</button>
+    <button class="nav-link" onclick="scrollToSection('dua-wall')">🤲 جدار الدعاء</button>
+    <button class="nav-link" onclick="scrollToSection('photo-booth')">📸 كشك الصور</button>
+    <button class="nav-link" onclick="scrollToSection('certificate-section')">📜 الشهادة</button>
+  </div>
+</nav>
+
+<!-- FLOATING LANTERNS -->
+<div class="lantern" style="left:5%;animation-duration:12s;animation-delay:0s;top:-60px">
+  <svg width="30" height="50" viewBox="0 0 30 50"><rect x="5" y="5" width="20" height="35" rx="3" fill="#C9A84C" opacity="0.8"/><rect x="12" y="0" width="6" height="8" rx="2" fill="#8B6914"/><circle cx="15" cy="22" r="6" fill="#FFD700" opacity="0.6"><animate attributeName="opacity" values="0.4;0.9;0.4" dur="2s" repeatCount="indefinite"/></circle><line x1="15" y1="40" x2="15" y2="50" stroke="#8B6914" stroke-width="1.5"/></svg>
+</div>
+<div class="lantern" style="left:90%;animation-duration:15s;animation-delay:-5s;top:-60px">
+  <svg width="24" height="40" viewBox="0 0 30 50"><rect x="5" y="5" width="20" height="35" rx="3" fill="#8B6914" opacity="0.8"/><circle cx="15" cy="22" r="5" fill="#FFD700" opacity="0.5"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.5s" repeatCount="indefinite"/></circle><line x1="15" y1="40" x2="15" y2="50" stroke="#8B6914" stroke-width="1.5"/></svg>
+</div>
+<div class="lantern" style="left:45%;animation-duration:18s;animation-delay:-9s;top:-60px">
+  <svg width="20" height="35" viewBox="0 0 30 50"><rect x="5" y="5" width="20" height="35" rx="3" fill="#1A5C3A" opacity="0.9"/><circle cx="15" cy="22" r="5" fill="#90EE90" opacity="0.4"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3s" repeatCount="indefinite"/></circle></svg>
+</div>
+
+<!-- POPUP OVERLAY -->
+<div id="popup-overlay" class="popup-overlay" onclick="closePopup(event)">
+  <div class="popup-box" id="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div id="popup-content"></div>
+  </div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div id="celebration" class="celebration-overlay" onclick="this.classList.remove('active')">
+  <div class="celebration-text" id="celebration-text">🎉 ما شاء الله! 🎉</div>
+  <div style="color:var(--gold);margin-top:15px;font-size:1rem;opacity:0.7">انقر في أي مكان للمتابعة</div>
+</div>
+
+<!-- SCROLL INDICATOR -->
+<div class="scroll-indicator">
+  <div class="scroll-dot active" id="dot-0"></div>
+  <div class="scroll-dot" id="dot-1"></div>
+  <div class="scroll-dot" id="dot-2"></div>
+  <div class="scroll-dot" id="dot-3"></div>
+  <div class="scroll-dot" id="dot-4"></div>
+  <div class="scroll-dot" id="dot-5"></div>
+  <div class="scroll-dot" id="dot-6"></div>
+  <div class="scroll-dot" id="dot-7"></div>
+</div>
+
+<!-- ======================== SECTION 1: WELCOME ======================== -->
+<section class="section" id="welcome">
+  <div class="geo-pattern"></div>
+  <div class="floating-particles" id="welcome-particles"></div>
+  <div class="kaaba-silhouette">
+    <svg viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="skyGrad" cx="50%" cy="60%">
+          <stop offset="0%" stop-color="#0d2035"/>
+          <stop offset="100%" stop-color="#020508"/>
+        </radialGradient>
+        <radialGradient id="groundGlow" cx="50%" cy="100%">
+          <stop offset="0%" stop-color="rgba(201,168,76,0.15)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <linearGradient id="kaabaFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a1a1a"/>
+          <stop offset="100%" stop-color="#050505"/>
+        </linearGradient>
+        <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C"/>
+          <stop offset="50%" stop-color="#F0D080"/>
+          <stop offset="100%" stop-color="#8B6914"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Sky -->
+      <rect width="340" height="280" fill="url(#skyGrad)"/>
+      <!-- Ground glow -->
+      <ellipse cx="170" cy="260" rx="170" ry="40" fill="url(#groundGlow)"/>
+      <!-- Minarets -->
+      <rect x="30" y="60" width="22" height="140" fill="#1a2535" rx="2"/>
+      <polygon points="41,45 30,80 52,80" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="41" cy="43" r="4" fill="#F0D080"/>
+      <rect x="287" y="60" width="22" height="140" fill="#1a2535" rx="2"/>
+      <polygon points="298,45 287,80 309,80" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="298" cy="43" r="4" fill="#F0D080"/>
+      <!-- Tawaf area -->
+      <ellipse cx="170" cy="230" rx="110" ry="25" fill="#0d1520" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+      <!-- Kaaba body -->
+      <rect x="105" y="100" width="130" height="130" fill="url(#kaabaFill)" rx="3"/>
+      <!-- Kiswah gold band -->
+      <rect x="105" y="140" width="130" height="25" fill="url(#goldBand)" opacity="0.9"/>
+      <!-- Kaaba door -->
+      <rect x="147" y="190" width="46" height="40" fill="#8B6914" rx="2"/>
+      <rect x="150" y="193" width="40" height="34" fill="#C9A84C" opacity="0.6" rx="1"/>
+      <!-- Corner stones -->
+      <rect x="100" y="95" width="10" height="140" fill="#252525" rx="1"/>
+      <rect x="230" y="95" width="10" height="140" fill="#252525" rx="1"/>
+      <!-- Hajar-e-Aswad marker -->
+      <circle cx="107" cy="165" r="6" fill="#1a1a1a" stroke="#8B6914" stroke-width="1.5"/>
+      <circle cx="107" cy="165" r="3" fill="#333" opacity="0.8"/>
+      <!-- Arabic calligraphy on band -->
+      <text x="170" y="157" font-family="serif" font-size="10" fill="#050505" text-anchor="middle" opacity="0.7">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</text>
+      <!-- Stars -->
+      <circle cx="80" cy="30" r="1.5" fill="#F0D080"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="120" cy="15" r="1" fill="#F0D080"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
+      <circle cx="220" cy="20" r="2" fill="#F0D080"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="270" cy="35" r="1.5" fill="#F0D080"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="25" r="1" fill="#FFF"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/></circle>
+      <!-- Glow effect around kaaba -->
+      <rect x="105" y="100" width="130" height="130" fill="none" stroke="#C9A84C" stroke-width="1" rx="3" opacity="0.4" filter="url(#glow)"/>
+    </svg>
+  </div>
+  <!-- ======================== MADRASAT ALSUMOU PREMIUM HEADING ======================== -->
+  <div class="sumou-heading-wrapper" id="sumou-heading">
+    <!-- Orbiting sparkles via JS -->
+    <div class="sumou-sparkles" id="sumou-sparkles-container"></div>
+    <!-- Glow layer -->
+    <div class="sumou-heading-glow" aria-hidden="true">مدرسة السمو</div>
+    <!-- Main text -->
+    <div class="sumou-heading-text">مدرسة السمو</div>
+    <!-- Decorative divider below -->
+    <div class="sumou-divider-wrap">
+      <div class="sumou-divider-line"></div>
+      <span style="color:var(--gold);font-size:1rem;">✦</span>
+      <div class="sumou-divider-line"></div>
+    </div>
+  </div>
+  <div class="welcome-title">🕋 رحلة  الحلم إلى الحج</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:30px;max-width:500px;line-height:1.7;">
+    أهلاً أيها الحاج الصغير! انطلق في رحلة رقمية سحرية عبر شعائر الحج المباركة.
+  </div>
+  <button class="btn-glow" onclick="startJourney()">✨ ابدأ رحلتك ✨</button>
+  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;">
+    <div class="achievement-badge">🌙 مكة المكرمة</div>
+    <div class="achievement-badge">⭐ تجربة تفاعلية</div>
+    <div class="achievement-badge">🕊️ للحجاج الصغار</div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 2: PASSPORT ======================== -->
+<section class="section" id="passport">
+  <div class="geo-pattern"></div>
+  <div class="section-title">📘 جواز سفر الحج</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div class="passport-input-wrap">
+    <input type="text" class="passport-input" id="pilgrim-name" placeholder="✍️ اكتب اسمك هنا..." style="direction:rtl;" maxlength="30"/>
+    <button class="btn-gold" onclick="generatePassport()">إنشاء جواز السفر ←</button>
+  </div>
+  <div id="passport-result" style="display:none">
+    <div class="passport-card" id="passport-card">
+      <div class="passport-pattern"></div>
+      <div class="passport-header">
+        <div class="passport-country">المملكة العربية السعودية · إدارة الحج</div>
+        <div class="passport-title">🕋 جواز السفر الرسمي للحج</div>
+      </div>
+      <div style="overflow:hidden;margin-bottom:15px;">
+        <div class="passport-photo-area">🤲</div>
+        <div class="passport-details">
+          <div class="passport-name-label">الاسم الكامل / FULL NAME</div>
+          <div class="passport-name-val" id="passport-name-display">—</div>
+          <div class="passport-status">✨ حاج / حاجة مستقبلي</div>
+          <div class="passport-year">📅 عام 1447 هـ · 2026 م</div>
+        </div>
+      </div>
+      <div style="clear:both"></div>
+      <div class="passport-qr">
+        <div class="qr-visual" id="passport-qr"></div>
+        <div class="passport-mrz" id="passport-mrz"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 3: JOURNEY MAP ======================== -->
+<section class="section" id="journey-map">
+  <div class="geo-pattern"></div>
+  <div class="section-title">🗺️ خريطة رحلة الحج المقدسة</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:25px;">
+    انقر على كل موقع مقدس لتتعلم شعائره 👆
+  </div>
+  <div class="map-container glass-card">
+    <svg class="hajj-map-svg" viewBox="0 0 750 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0a1520"/>
+          <stop offset="100%" stop-color="#060c10"/>
+        </linearGradient>
+        <filter id="stopGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="750" height="380" fill="url(#mapBg)" rx="12"/>
+      <!-- Path lines -->
+      <polyline points="80,190 170,150 280,190 370,190 450,150 560,190 670,190" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="2" stroke-dasharray="8,6"/>
+      <!-- Curved path highlights -->
+      <path d="M80,190 Q125,130 170,150" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="4"/>
+      <path d="M170,150 Q225,200 280,190" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="4"/>
+      <!-- Stop 1: Ihram (Miqat) -->
+      <g class="map-stop" onclick="showRitual('ihram')">
+        <circle class="stop-circle" cx="80" cy="190" r="18" fill="rgba(26,92,58,0.8)" stroke="#C9A84C" stroke-width="2" filter="url(#stopGlow)"/>
+        <text x="80" y="195" font-size="12" text-anchor="middle" fill="white">🤍</text>
+        <text class="stop-label" x="80" y="222" font-size="10" text-anchor="middle" fill="#C9A84C" font-family="Amiri">إحرام</text>
+      </g>
+      <!-- Stop 2: Tawaf (Kaaba) -->
+      <g class="map-stop" onclick="showRitual('tawaf')">
+        <circle class="stop-circle" cx="185" cy="150" r="22" fill="rgba(10,10,15,0.9)" stroke="#C9A84C" stroke-width="2.5" filter="url(#stopGlow)"/>
+        <text x="185" y="156" font-size="14" text-anchor="middle" fill="white">🕋</text>
+        <text class="stop-label" x="185" y="184" font-size="10" text-anchor="middle" fill="#F0D080" font-family="Amiri">طواف</text>
+      </g>
+      <!-- Stop 3: Sa'i -->
+      <g class="map-stop" onclick="showRitual('sai')">
+        <circle class="stop-circle" cx="300" cy="190" r="18" fill="rgba(26,92,58,0.8)" stroke="#C9A84C" stroke-width="2" filter="url(#stopGlow)"/>
+        <text x="300" y="195" font-size="12" text-anchor="middle" fill="white">🚶</text>
+        <text class="stop-label" x="300" y="222" font-size="10" text-anchor="middle" fill="#C9A84C" font-family="Amiri">سعي</text>
+      </g>
+      <!-- Stop 4: Mina -->
+      <g class="map-stop" onclick="showRitual('mina')">
+        <circle class="stop-circle" cx="400" cy="190" r="18" fill="rgba(26,50,92,0.8)" stroke="#C9A84C" stroke-width="2" filter="url(#stopGlow)"/>
+        <text x="400" y="195" font-size="12" text-anchor="middle" fill="white">⛺</text>
+        <text class="stop-label" x="400" y="222" font-size="10" text-anchor="middle" fill="#C9A84C" font-family="Amiri">منى</text>
+      </g>
+      <!-- Stop 5: Arafat -->
+      <g class="map-stop" onclick="showRitual('arafat')">
+        <circle class="stop-circle" cx="480" cy="145" r="22" fill="rgba(80,40,0,0.9)" stroke="#F0D080" stroke-width="2.5" filter="url(#stopGlow)"/>
+        <text x="480" y="151" font-size="14" text-anchor="middle" fill="white">⛰️</text>
+        <text class="stop-label" x="480" y="180" font-size="10" text-anchor="middle" fill="#F0D080" font-family="Amiri">عرفات</text>
+        <text x="480" y="115" font-size="7.5" text-anchor="middle" fill="#F0D080" opacity="0.7" font-family="serif">⭐ الأهم على الإطلاق</text>
+      </g>
+      <!-- Stop 6: Muzdalifah -->
+      <g class="map-stop" onclick="showRitual('muzdalifah')">
+        <circle class="stop-circle" cx="580" cy="190" r="18" fill="rgba(20,20,40,0.9)" stroke="#C9A84C" stroke-width="2" filter="url(#stopGlow)"/>
+        <text x="580" y="195" font-size="12" text-anchor="middle" fill="white">🌙</text>
+        <text class="stop-label" x="580" y="222" font-size="10" text-anchor="middle" fill="#C9A84C" font-family="Amiri">مزدلفة</text>
+      </g>
+      <!-- Stop 7: Jamarat -->
+      <g class="map-stop" onclick="showRitual('jamarat')">
+        <circle class="stop-circle" cx="670" cy="190" r="18" fill="rgba(80,20,20,0.9)" stroke="#C9A84C" stroke-width="2" filter="url(#stopGlow)"/>
+        <text x="670" y="195" font-size="12" text-anchor="middle" fill="white">🪨</text>
+        <text class="stop-label" x="670" y="222" font-size="10" text-anchor="middle" fill="#C9A84C" font-family="Amiri">جمرات</text>
+      </g>
+      <!-- Numbers along path -->
+      <text x="128" y="140" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">①</text>
+      <text x="242" y="170" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">②</text>
+      <text x="348" y="185" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">③</text>
+      <text x="438" y="170" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">④</text>
+      <text x="530" y="170" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">⑤</text>
+      <text x="625" y="185" font-size="8" fill="rgba(201,168,76,0.4)" font-family="serif">⑥</text>
+      <!-- Legend -->
+      <rect x="20" y="290" width="200" height="70" rx="8" fill="rgba(0,0,0,0.4)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <text x="30" y="308" font-size="8.5" fill="rgba(201,168,76,0.7)" font-family="serif">كيفية الاستخدام</text>
+      <text x="30" y="323" font-size="8" fill="rgba(255,248,231,0.5)" font-family="serif">• انقر على كل موقع</text>
+      <text x="30" y="336" font-size="8" fill="rgba(255,248,231,0.5)" font-family="serif">  لتعلم شعائره</text>
+      <text x="30" y="349" font-size="8" fill="rgba(255,248,231,0.5)" font-family="serif">• اتبع المسار ←</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ======================== SECTION 4: TAWAF ======================== -->
+<section class="section" id="tawaf">
+  <div class="geo-pattern"></div>
+  <div class="section-title">🔄 الطواف حول الكعبة المشرفة</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:20px;max-width:500px;">
+    طف حول الكعبة المشرفة 7 مرات! انقر على "اخطُ خطوة" لتحريك الحاج. 🤍
+  </div>
+  <div class="tawaf-counter">
+    <div class="tawaf-rounds" id="tawaf-display">0<span style="font-size:1.5rem;color:rgba(201,168,76,0.4)">/7</span></div>
+    <div class="tawaf-label">الأشواط المكتملة</div>
+    <div class="round-dots" id="round-dots">
+      <div class="round-dot" id="rdot-1"></div>
+      <div class="round-dot" id="rdot-2"></div>
+      <div class="round-dot" id="rdot-3"></div>
+      <div class="round-dot" id="rdot-4"></div>
+      <div class="round-dot" id="rdot-5"></div>
+      <div class="round-dot" id="rdot-6"></div>
+      <div class="round-dot" id="rdot-7"></div>
+    </div>
+  </div>
+  <div class="tawaf-arena" id="tawaf-arena">
+    <div class="tawaf-outer-glow"></div>
+    <div class="tawaf-track"></div>
+    <!-- Inner ring -->
+    <div style="position:absolute;inset:18%;border-radius:50%;border:1px dashed rgba(201,168,76,0.1)"></div>
+    <!-- Kaaba center -->
+    <div class="kaaba-3d" id="kaaba-center">
+      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="k3d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#050505"/></linearGradient>
+          <linearGradient id="k3d2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#252525"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient>
+          <linearGradient id="k3dGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C"/><stop offset="50%" stop-color="#F0D080"/><stop offset="100%" stop-color="#8B6914"/></linearGradient>
+        </defs>
+        <!-- 3D top face -->
+        <polygon points="20,15 80,15 95,30 5,30" fill="#222"/>
+        <!-- Front face -->
+        <rect x="5" y="30" width="90" height="75" fill="url(#k3d1)"/>
+        <!-- Right face (3D effect) -->
+        <polygon points="95,30 100,35 100,110 95,105" fill="url(#k3d2)" opacity="0.7"/>
+        <!-- Gold band -->
+        <rect x="5" y="55" width="90" height="18" fill="url(#k3dGold)" opacity="0.95"/>
+        <!-- Door -->
+        <rect x="35" y="80" width="30" height="25" fill="#8B6914" rx="2"/>
+        <rect x="37" y="82" width="26" height="21" fill="#C9A84C" opacity="0.5"/>
+        <!-- Calligraphy line -->
+        <line x1="8" y1="63" x2="92" y2="63" stroke="#050505" stroke-width="1" opacity="0.5"/>
+        <!-- Corner pillars -->
+        <rect x="5" y="30" width="6" height="75" fill="#2a2a2a" opacity="0.8"/>
+        <rect x="89" y="30" width="6" height="75" fill="#111" opacity="0.6"/>
+        <!-- Hajar-e-Aswad -->
+        <circle cx="9" cy="75" r="4" fill="#111" stroke="#8B6914" stroke-width="1"/>
+        <circle cx="9" cy="75" r="2" fill="#1a1a1a"/>
+        <!-- Kiswa text simulation -->
+        <text x="50" y="73" font-size="5" text-anchor="middle" fill="#050505" font-family="serif" opacity="0.6">﷽</text>
+      </svg>
+    </div>
+    <!-- Pilgrim -->
+    <div class="pilgrim" id="pilgrim-marker">🤲</div>
+    <!-- Hajar-e-Aswad indicator -->
+    <div style="position:absolute;top:22%;left:50%;transform:translateX(-50%);font-size:0.6rem;color:rgba(201,168,76,0.5);letter-spacing:0.1em;white-space:nowrap;">▼ نقطة البداية</div>
+  </div>
+  <div id="tawaf-dua" style="display:none;max-width:420px;width:90%;margin:0 auto 20px;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:15px;text-align:center;font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);direction:rtl;line-height:1.7;"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+    <button class="btn-gold" id="tawaf-btn" onclick="takeTawafStep()">🚶 اخطُ خطوة</button>
+    <button class="btn-secondary" onclick="resetTawaf()">↺ إعادة</button>
+  </div>
+
+  <!-- ✨ مدرسة السمو Badge ✨ -->
+  <div style="
+    margin-top: 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">
+    <!-- Side ornament lines -->
+    <div style="flex:1;max-width:120px;height:1px;background:linear-gradient(to left,var(--gold),transparent);margin-left:16px;"></div>
+    <div style="
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      background: linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.15),rgba(201,168,76,0.08));
+      border: 1px solid rgba(201,168,76,0.45);
+      border-radius: 60px;
+      padding: 12px 28px;
+      box-shadow: 0 0 22px rgba(201,168,76,0.18), inset 0 0 14px rgba(201,168,76,0.06);
+      animation: sumouPulse 3s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    ">
+      <!-- shimmer sweep -->
+      <div style="
+        position:absolute;inset:0;
+        background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,0.07) 50%,transparent 70%);
+        animation:sumouShimmer 3s ease-in-out infinite;
+        pointer-events:none;
+      "></div>
+      <span style="font-size:1.4rem;filter:drop-shadow(0 0 6px rgba(201,168,76,0.8));">✨</span>
+      <span style="
+        font-family:'Amiri',serif;
+        font-size:1.35rem;
+        font-weight:700;
+        background: linear-gradient(135deg,#C9A84C,#F0D080,#C9A84C,#8B6914,#F0D080);
+        background-size:200% auto;
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        background-clip:text;
+        letter-spacing:0.05em;
+        text-shadow:none;
+        animation:sumouTextShine 4s linear infinite;
+        white-space:nowrap;
+      ">مدرسة السمو</span>
+      <span style="font-size:1.4rem;filter:drop-shadow(0 0 6px rgba(201,168,76,0.8));">✨</span>
+    </div>
+    <div style="flex:1;max-width:120px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin-right:16px;"></div>
+  </div>
+
+</section>
+
+<!-- ======================== SECTION 5: SA'I ======================== -->
+<section class="section" id="sai">
+  <div class="geo-pattern"></div>
+  <div class="section-title">🚶 السعي بين الصفا والمروة</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:25px;max-width:500px;">
+    اسعَ 7 مرات بين الصفا والمروة، على خطى هاجر (عليها السلام)
+  </div>
+  <div class="sai-path glass-card">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+      <div style="text-align:center">
+        <div style="font-size:1.8rem">🏔️</div>
+        <div style="font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);">الصفا</div>
+      </div>
+      <div style="text-align:center;flex:1;display:flex;align-items:center;justify-content:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:rgba(255,255,255,0.3);">~ ٤٥٠ متراً ~</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:1.8rem">⛰️</div>
+        <div style="font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);">المروة</div>
+      </div>
+    </div>
+    <!-- DESERT MOUNTAINS -->
+    <div style="position:relative;margin:25px 0;">
+      <!-- Safa Mountain LEFT -->
+      <div style="position:absolute;left:-70px;top:50%;transform:translateY(-50%);text-align:center;z-index:10;">
+        <svg width="60" height="50" viewBox="0 0 60 50">
+          <polygon points="30,5 5,45 55,45" fill="#8B7355"/>
+          <text x="30" y="55" font-size="8" fill="var(--gold)" text-anchor="middle" font-family="Cinzel Decorative">SAFA</text>
+        </svg>
+      </div>
+      
+      <!-- Marwa Mountain RIGHT -->
+      <div style="position:absolute;right:-70px;top:50%;transform:translateY(-50%);text-align:center;z-index:10;">
+        <svg width="60" height="50" viewBox="0 0 60 50">
+          <polygon points="30,5 5,45 55,45" fill="#8B7355"/>
+          <text x="30" y="55" font-size="8" fill="var(--gold)" text-anchor="middle" font-family="Cinzel Decorative">MARWA</text>
+        </svg>
+      </div>
+    
+    <div class="sai-track" id="sai-track">
+      <!-- Ground pattern -->
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(201,168,76,0.02) 0px,rgba(201,168,76,0.02) 2px,transparent 2px,transparent 30px);border-radius:60px;"></div>
+      <div class="sai-walker" id="sai-walker" style="left:5%">🧕</div>
+      <div class="sai-footprints" id="sai-footprints"></div>
+    </div>
+    <div class="sai-progress-wrap">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:0.8rem;color:rgba(201,168,76,0.6);">شوط <span id="sai-lap">0</span>/7</span>
+        <span style="font-size:0.8rem;color:rgba(201,168,76,0.6);" id="sai-dir">الاتجاه: الصفا ← المروة</span>
+      </div>
+      <div class="sai-progress-bar-bg">
+        <div class="sai-progress-fill" id="sai-progress"></div>
+      </div>
+    </div>
+    </div>
+    <div class="sai-story" id="sai-story">
+      <strong style="color:var(--gold);">✨ قصة هاجر (عليها السلام)</strong><br><br>
+      في الزمن البعيد، ترك النبي إبراهيم ﷺ زوجته هاجر وطفلها إسماعيل في وادي مكة. حين نفذ ماؤهم، ركضت الأم الوفية بين جبلَي الصفا والمروة بحثاً عن الماء. فأجابها الله ﷻ بإظهار بئر زمزم المباركة. نسعى هذا المسار تخليداً لذكراها.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+      <button class="btn-gold" id="sai-btn" onclick="takeSaiStep()">🚶 امشِ للأمام</button>
+      <button class="btn-secondary" onclick="resetSai()">↺ إعادة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 6: JAMARAT ======================== -->
+<section class="section" id="jamarat">
+  <div class="geo-pattern"></div>
+  <div class="section-title">🪨 رمي الجمرات</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:20px;max-width:500px;">
+    اسحب الحجارة وارمِها على الأعمدة الثلاثة! 7 حجارة لكل عمود. قل <strong style="color:var(--gold);">الله أكبر!</strong> مع كل رمية.
+  </div>
+  <div class="jamarat-arena glass-card">
+    <!-- Pillars -->
+    <div class="pillars-row" id="pillars-row">
+      <div class="pillar" id="pillar-small">
+        <div class="pillar-body pillar-top" style="height:15px;background:linear-gradient(90deg,#a0a0a0,#d0d0d0,#a0a0a0);border-radius:6px 6px 0 0;"></div>
+        <div class="pillar-body pillar-mid" style="height:70px;background:linear-gradient(90deg,#888,#b0b0b0,#888);"></div>
+        <div class="pillar-base"></div>
+        <div class="pillar-hit-count" id="hits-small">0</div>
+        <div class="pillar-label" style="font-family:'Amiri',serif;font-size:0.85rem;color:var(--gold);">الجمرة الأولى</div>
+      </div>
+      <div class="pillar" id="pillar-mid">
+        <div class="pillar-body pillar-top" style="height:20px;background:linear-gradient(90deg,#a0a0a0,#d0d0d0,#a0a0a0);border-radius:6px 6px 0 0;"></div>
+        <div class="pillar-body pillar-mid" style="height:85px;background:linear-gradient(90deg,#888,#b0b0b0,#888);"></div>
+        <div class="pillar-base"></div>
+        <div class="pillar-hit-count" id="hits-mid">0</div>
+        <div class="pillar-label" style="font-family:'Amiri',serif;font-size:0.85rem;color:var(--gold);">الجمرة الوسطى</div>
+      </div>
+      <div class="pillar" id="pillar-big">
+        <div class="pillar-body pillar-top" style="height:25px;background:linear-gradient(90deg,#a0a0a0,#d0d0d0,#a0a0a0);border-radius:6px 6px 0 0;"></div>
+        <div class="pillar-body pillar-mid" style="height:100px;background:linear-gradient(90deg,#888,#b0b0b0,#888);"></div>
+        <div class="pillar-base"></div>
+        <div class="pillar-hit-count" id="hits-big">0</div>
+        <div class="pillar-label" style="font-family:'Amiri',serif;font-size:0.85rem;color:var(--gold);">جمرة العقبة</div>
+      </div>
+    </div>
+    <!-- Stones -->
+    <div style="text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.4);margin-bottom:12px;letter-spacing:0.1em;">اسحب حجرة وأسقطها على العمود (أو انقر على الحجرة ثم العمود)</div>
+    <div class="stones-area" id="stones-area"></div>
+    <!-- Score -->
+    <div class="jamarat-score" style="margin-top:15px;">
+      <div class="score-display" id="jamarat-score">0</div>
+      <div class="score-label">الحجارة المرمية</div>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;">
+        <span style="font-size:0.8rem;color:rgba(201,168,76,0.5);">العمود 1: <span id="score-p1">0</span>/7</span>
+        <span style="color:rgba(201,168,76,0.3)">|</span>
+        <span style="font-size:0.8rem;color:rgba(201,168,76,0.5);">العمود 2: <span id="score-p2">0</span>/7</span>
+        <span style="color:rgba(201,168,76,0.3)">|</span>
+        <span style="font-size:0.8rem;color:rgba(201,168,76,0.5);">العمود 3: <span id="score-p3">0</span>/7</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:15px;">
+      <button class="btn-secondary" onclick="resetJamarat()">↺ ملء الحجارة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 7: QR CHALLENGE ======================== -->
+<section class="section" id="qr-challenge">
+  <div class="geo-pattern"></div>
+  <div class="section-title">📱 تحديات الحج التفاعلية</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:30px;">
+    اضغط على بطاقة لاكتشاف الأسئلة والحقائق والأدعية! 📖
+  </div>
+  <div class="qr-grid" id="qr-grid"></div>
+</section>
+
+<!-- ======================== SECTION 8: DUA WALL ======================== -->
+<section class="section" id="dua-wall">
+  <div class="geo-pattern"></div>
+  <div class="section-title">🤲 جدار الدعاء المبارك</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,248,231,0.6);text-align:center;margin-bottom:25px;max-width:500px;">
+    اكتب دعاءك وشاهده يحلّق نحو السماء حول الكعبة المشرفة ✨
+  </div>
+  <div class="dua-input-area">
+    <input type="text" class="dua-input" id="dua-text" placeholder="🤲 اكتب دعاءك بأي لغة..." maxlength="60"/>
+    <button class="btn-gold" onclick="submitDua()">أرسل الدعاء 🕊️</button>
+  </div>
+  <div class="dua-kaaba-scene" id="dua-scene">
+    <!-- Glow ring -->
+    <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:180px;height:50px;border-radius:50%;background:radial-gradient(ellipse,rgba(201,168,76,0.15),transparent);"></div>
+    <svg class="dua-kaaba-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="duaKG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#050505"/></linearGradient><linearGradient id="duaGoldBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C"/><stop offset="50%" stop-color="#F0D080"/><stop offset="100%" stop-color="#8B6914"/></linearGradient></defs>
+      <rect x="10" y="20" width="80" height="95" fill="url(#duaKG)" rx="2"/>
+      <rect x="10" y="50" width="80" height="16" fill="url(#duaGoldBand)" opacity="0.9"/>
+      <rect x="32" y="90" width="36" height="25" fill="#8B6914" rx="2"/>
+      <rect x="34" y="92" width="32" height="21" fill="#C9A84C" opacity="0.4"/>
+      <rect x="10" y="20" width="5" height="95" fill="#222"/>
+      <rect x="85" y="20" width="5" height="95" fill="#111"/>
+    </svg>
+    <!-- Stars around -->
+    <div id="dua-stars-around" style="position:absolute;inset:0;pointer-events:none;"></div>
+  </div>
+  <!-- Suggested duas -->
+  <div style="margin-top:20px;text-align:center;">
+    <div style="font-size:0.8rem;color:rgba(201,168,76,0.5);margin-bottom:10px;letter-spacing:0.15em;">أدعية مقترحة</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn-secondary" style="font-size:0.8rem;padding:8px 15px;" onclick="insertDua('ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة')">ربنا آتنا في الدنيا حسنة</button>
+      <button class="btn-secondary" style="font-size:0.8rem;padding:8px 15px;" onclick="insertDua('يا الله، ارزقني حجاً مبروراً!')">حج مبرور</button>
+      <button class="btn-secondary" style="font-size:0.8rem;padding:8px 15px;" onclick="insertDua('اللهم اغفر لي ولوالدي')">مغفرة</button>
+      <button class="btn-secondary" style="font-size:0.8rem;padding:8px 15px;" onclick="insertDua('يا الله، ارزق أهلي الصحة والسعادة')">الأسرة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 9: PHOTO BOOTH ======================== -->
+<section class="section" id="photo-booth">
+  <div class="geo-pattern"></div>
+  <div class="section-title">📸 كشك صور الحج</div>
+  <div class="section-subtitle">استوديو صور الحج التفاعلي</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div class="photo-frame">
+    <!-- Decorative corners -->
+    <div style="position:absolute;top:-5px;left:-5px;color:var(--gold);font-size:1.5rem;opacity:0.7;line-height:1">✦</div>
+    <div style="position:absolute;top:-5px;right:-5px;color:var(--gold);font-size:1.5rem;opacity:0.7;line-height:1">✦</div>
+    <div style="position:absolute;bottom:-5px;left:-5px;color:var(--gold);font-size:1.5rem;opacity:0.7;line-height:1">✦</div>
+    <div style="position:absolute;bottom:-5px;right:-5px;color:var(--gold);font-size:1.5rem;opacity:0.7;line-height:1">✦</div>
+    <div class="photo-inner">
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-family:'Cinzel Decorative',serif;font-size:0.7rem;color:var(--gold);letter-spacing:0.3em;margin-bottom:3px;">رحلتي الحلم إلى الحج</div>
+        <div style="font-family:'Amiri',serif;font-size:0.9rem;color:rgba(201,168,76,0.6);">رحلتي إلى الحج</div>
+      </div>
+      <!-- Camera area -->
+      <div class="photo-camera-area" id="camera-area">
+        <canvas id="photo-canvas" style="width:100%;height:100%;display:none;"></canvas>
+        <video id="webcam-video" autoplay playsinline style="display:none;width:100%;height:100%;object-fit:cover;"></video>
+        <div id="camera-placeholder" style="text-align:center;padding:20px;">
+          <div style="font-size:3rem;margin-bottom:10px;">🤳</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:rgba(255,255,255,0.4);">الكاميرا جاهزة</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.25);margin-top:5px;">انقر على "تفعيل الكاميرا" لالتقاط صورتك</div>
+        </div>
+        <div class="photo-overlay-text" style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.8));padding:10px;text-align:center;">
+          <div class="photo-title-text">⭐ حاج / حاجة المستقبل ⭐</div>
+        </div>
+      </div>
+      <!-- Kaaba backdrop art -->
+      <div style="text-align:center;padding:10px 0;border-top:1px solid rgba(201,168,76,0.2);border-bottom:1px solid rgba(201,168,76,0.2);margin:8px 0;">
+        <div style="font-size:0.7rem;color:rgba(201,168,76,0.5);letter-spacing:0.2em;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+      </div>
+      <!-- Footer -->
+      <div style="text-align:center;margin-top:8px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;color:rgba(255,255,255,0.3);">معرض تكنولوجيا المعلومات · تجربة الحج التفاعلية</div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-buttons mt-20">
+    <button class="btn-gold" onclick="enableCamera()">📸 تفعيل الكاميرا</button>
+    <button class="btn-secondary" onclick="capturePhoto()">✨ التقاط الصورة</button>
+    <button class="btn-secondary" onclick="downloadPhoto()">💾 حفظ الصورة</button>
+  </div>
+</section>
+
+<!-- ======================== SECTION 10: CERTIFICATE ======================== -->
+<section class="section" id="certificate-section">
+  <div class="geo-pattern"></div>
+  <div class="section-title">📜 شهادتك</div>
+  <div class="section-subtitle">شهادة إتمام رحلة الحج</div>
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">☪</div><div class="divider-line"></div></div>
+  <div class="cert-display" id="certificate">
+    <!-- Corner decorations -->
+    <div class="cert-corner tl">✦</div>
+    <div class="cert-corner tr">✦</div>
+    <div class="cert-corner bl">✦</div>
+    <div class="cert-corner br">✦</div>
+    <!-- Pattern background -->
+    <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,168,76,0.02) 0px,rgba(201,168,76,0.02) 1px,transparent 1px,transparent 20px),repeating-linear-gradient(-45deg,rgba(201,168,76,0.02) 0px,rgba(201,168,76,0.02) 1px,transparent 1px,transparent 20px);border-radius:14px;pointer-events:none;"></div>
+    <!-- Gold border inner -->
+    <div style="position:absolute;inset:8px;border:1px solid rgba(201,168,76,0.25);border-radius:10px;pointer-events:none;"></div>
+    <div style="position:relative;z-index:1;">
+      <div class="cert-logo">🕋</div>
+      <div class="cert-issued">شهادة إتمام · CERTIFICATE OF COMPLETION</div>
+      <div class="cert-divider"></div>
+      <div class="cert-main-title">تهانينا</div>
+      <div class="cert-name" id="cert-name">الحاج الصغير</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        أتمّ بنجاح<br>
+        <strong style="color:var(--gold);">رحلة الحج التفاعلية</strong><br>
+        وأظهر فهماً عميقاً لـ<br>
+        شعائر الحج المباركة — الركن الخامس من أركان الإسلام.
+      </div>
+      <div style="font-family:'Amiri',serif;font-size:1.3rem;color:rgba(201,168,76,0.7);margin-bottom:15px;direction:rtl;">
+        لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ
+      </div>
+      <div class="cert-seal">🏅</div>
+      <div class="cert-divider"></div>
+      <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px;margin-bottom:15px;">
+        <div style="text-align:center;">
+          <div style="width:100px;height:1px;background:var(--gold);margin:0 auto 4px;"></div>
+          <div style="font-size:0.7rem;color:rgba(201,168,76,0.5);">توقيع المعلم</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.7rem;color:rgba(201,168,76,0.5);">Date: <span id="cert-date"></span></div>
+          <div style="font-size:0.75rem;color:rgba(201,168,76,0.4);">١٤٤٧ هـ</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:100px;height:1px;background:var(--gold);margin:0 auto 4px;"></div>
+          <div style="font-size:0.7rem;color:rgba(201,168,76,0.5);">توقيع المدير</div>
+        </div>
+      </div>
+      <div class="cert-footer">رحلتي الحلم إلى الحج · معرض تكنولوجيا المعلومات · تجربة تفاعلية</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:25px;">
+    <button class="btn-gold" onclick="updateCertificate()">✨ تحديث الاسم من جواز السفر</button>
+    <button class="btn-gold" onclick="downloadCertificate()">💾 تنزيل الشهادة</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="text-align:center;padding:40px 20px;position:relative;z-index:1;border-top:1px solid rgba(201,168,76,0.1);">
+  <div style="font-size:2rem;margin-bottom:10px">🕋</div>
+  <div style="font-family:'Cinzel Decorative',serif;font-size:1rem;color:var(--gold);margin-bottom:5px;">رحلتي الحلم إلى الحج</div>
+  <div style="font-family:'Amiri',serif;font-size:1.1rem;color:rgba(201,168,76,0.5);direction:rtl;margin-bottom:10px;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+  <div style="font-size:0.8rem;color:rgba(255,255,255,0.2);">معرض تكنولوجيا المعلومات التفاعلي · تجربة الحج للمدرسة الابتدائية</div>
+</footer>
+
+<script>
+// ==================== AUDIO ====================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+function playTone(freq, duration=0.2, type='sine', vol=0.15) {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = type;
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.start(); osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playClickSound() { playTone(880, 0.08, 'sine', 0.08); }
+
+function playChime() {
+  [523, 659, 784, 1047].forEach((f, i) => {
+    setTimeout(() => playTone(f, 0.4, 'sine', 0.1), i * 120);
+  });
+}
+
+function playCelebrationSound() {
+  [261, 329, 392, 523, 659, 784].forEach((f, i) => {
+    setTimeout(() => playTone(f, 0.3, 'sine', 0.12), i * 80);
+  });
+}
+
+function playStoneThrow() {
+  playTone(200, 0.15, 'sawtooth', 0.08);
+  setTimeout(() => playTone(150, 0.2, 'square', 0.05), 100);
+}
+
+function playAllahuAkbar() {
+  [300, 350, 280, 320, 300].forEach((f, i) => {
+    setTimeout(() => playTone(f, 0.25, 'sine', 0.12), i * 100);
+  });
+}
+
+function playTawafStep() {
+  playTone(440, 0.15, 'sine', 0.06);
+}
+
+// ==================== STARS ====================
+(function() {
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function init() {
+    stars = [];
+    for (let i = 0; i < 200; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.phase += s.speed;
+      const a = (Math.sin(s.phase) + 1) / 2 * 0.7 + 0.1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(240,208,128,${a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', () => { resize(); init(); });
+  resize(); init(); draw();
+
+  // Loading stars
+  const lsc = document.getElementById('loading-star-container');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');
+    s.style.cssText=`position:absolute;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;background:rgba(240,208,128,${Math.random()*0.8+0.2});border-radius:50%;top:${Math.random()*100}%;left:${Math.random()*100}%;animation:starTwinkle ${Math.random()*3+1}s ease-in-out infinite;animation-delay:${Math.random()*3}s;`;
+    lsc.appendChild(s);
+  }
+})();
+
+// Add twinkle keyframe
+const style = document.createElement('style');
+style.textContent = `@keyframes starTwinkle{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}`;
+document.head.appendChild(style);
+
+// ==================== LOADING ====================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ls = document.getElementById('loading-screen');
+    ls.style.opacity = '0';
+    setTimeout(() => { ls.style.display = 'none'; }, 1000);
+    initParticles();
+  }, 2800);
+});
+
+// ==================== PARTICLES ====================
+function initParticles() {
+  const container = document.getElementById('welcome-particles');
+  for(let i=0;i<25;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*5+2;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+}
+
+// ==================== NAVIGATION ====================
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function startJourney() {
+  playChime();
+  document.getElementById('main-nav').classList.add('visible');
+  scrollToSection('passport');
+}
+
+// Show nav after scroll
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 100) {
+    document.getElementById('main-nav').classList.add('visible');
+  }
+  updateScrollDots();
+});
+
+function updateScrollDots() {
+  const sections = ['welcome','passport','journey-map','tawaf','sai','jamarat','qr-challenge','certificate-section'];
+  sections.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    const dot = document.getElementById('dot-'+i);
+    if(dot) dot.classList.toggle('active', rect.top <= window.innerHeight/2 && rect.bottom >= window.innerHeight/2);
+  });
+}
+
+// ==================== POPUP ====================
+const ritualData = {
+  ihram: {
+    icon:'🤍', title:"الإحرام", arabic:"الإحرام",
+    desc:"قبل دخول مكة المكرمة، يرتدي كل حاج قطعتين بيضاء غير مخيطتين تُسمّيان الإحرام. يرمز ذلك إلى المساواة التامة أمام الله سبحانه وتعالى، فالملوك والعامة يرتدون نفس الثياب دون أي تفريق. وهو رمز للطهارة والتهيؤ للعبادة الخالصة لله.",
+    dua:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ"
+  },
+  tawaf: {
+    icon:'🕋', title:"الطواف", arabic:"الطواف",
+    desc:"يطوف الحجاج حول الكعبة المشرفة سبعة أشواط عكس اتجاه عقارب الساعة، ابتداءً وانتهاءً عند الحجر الأسود. والطواف عبادة عظيمة توحّد المسلمين جميعاً حول بيت الله الحرام في مشهد يبهر العقول ويُخشع القلوب.",
+    dua:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+  },
+  sai: {
+    icon:'🚶', title:"السعي بين الصفا والمروة", arabic:"السعي",
+    desc:"السعي سبعة أشواط بين جبلَي الصفا والمروة، تخليداً لذكرى السيدة هاجر عليها السلام وبحثها المضني عن الماء لطفلها إسماعيل. فأجابها الله سبحانه وتعالى بإظهار بئر زمزم المباركة جزاءً على إيمانها الراسخ وسعيها الدؤوب.",
+    dua:"إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ، فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا"
+  },
+  mina: {
+    icon:'⛺', title:"منى", arabic:"منى",
+    desc:"منى وادٍ مقدس قرب مكة المكرمة يخيّم فيه الحجاج عدة ليالٍ. يُسمّى بمدينة الخيام، إذ تمتد فيه ملايين الخيام البيضاء حتى مدى البصر. يقضي الحجاج ليالي الحج هنا في الذكر والصلاة والتأمل والراحة.",
+    dua:"اللَّهُمَّ هَذِهِ مِنًى فَامْنُنْ عَلَيَّ بِمَا مَنَنْتَ بِهِ عَلَى أَوْلِيَائِكَ وَأَهْلِ طَاعَتِكَ"
+  },
+  arafat: {
+    icon:'⛰️', title:"يوم عرفة", arabic:"يوم عرفة",
+    desc:"يوم عرفة هو أعظم وأهم يوم في الحج على الإطلاق. يجتمع الحجاج في سهل عرفات للوقوف بين يدي الله، يدعون ويتضرعون من صلاة الظهر حتى غروب الشمس. وقد قال النبي محمد صلى الله عليه وسلم: الحج عرفة. إنها ذروة الرحلة الروحانية وقمة التجلي الإيماني.",
+    dua:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+  },
+  muzdalifah: {
+    icon:'🌙', title:"مزدلفة", arabic:"مزدلفة",
+    desc:"بعد غروب شمس يوم عرفة المبارك، ينتقل الحجاج إلى مزدلفة حيث يصلون المغرب والعشاء جمعاً وقصراً، ثم ينامون تحت السماء المفتوحة في ليلة روحانية لا تُنسى. يجمعون هنا الحصى الصغيرة لاستخدامها في رمي الجمرات في اليوم التالي. إنها ليلة دعاء وذكر وتأمل عميق.",
+    dua:"اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنْ تَرْزُقَنِي الصَّبْرَ عَلَى قَضَائِكَ وَتُبَارِكَ لِي فِي قَدَرِكَ"
+  },
+  jamarat: {
+    icon:'🪨', title:"رمي الجمرات", arabic:"رمي الجمرات",
+    desc:"يرمي الحجاج الحصى على ثلاثة أعمدة حجرية في منى، رمزاً لرد النبي إبراهيم عليه السلام على الشيطان الذي حاول إغواءه ثلاث مرات فأبى وأخرجه. يُرمى كل عمود بسبع حجرات مع التكبير بالله أكبر مع كل رمية.",
+    dua:"الله أكبر، الله أكبر، لا إله إلا الله، والله أكبر، ولله الحمد"
+  }
+};
+
+function showRitual(key) {
+  playClickSound();
+  const d = ritualData[key];
+  if(!d) return;
+  // Show title only once if title equals arabic (avoid duplicates)
+  const titleHtml = (d.title === d.arabic) 
+    ? `<div class="popup-title" style="font-size:1.8rem;margin-bottom:18px;">${d.title}</div>`
+    : `<div class="popup-title">${d.title}</div>
+       <div class="popup-arabic" style="font-size:1.4rem;margin-bottom:18px;">${d.arabic}</div>`;
+  
+  document.getElementById('popup-content').innerHTML = `
+    <div class="popup-icon">${d.icon}</div>
+    ${titleHtml}
+    <div class="popup-desc" style="direction:rtl;text-align:right;font-family:'Amiri',serif;font-size:1.05rem;line-height:1.9;color:var(--ivory);margin-bottom:18px;">${d.desc}</div>
+    <div class="popup-dua" style="direction:rtl;font-family:'Amiri',serif;font-size:1.1rem;line-height:2;">${d.dua}</div>
+  `;
+  document.getElementById('popup-overlay').classList.add('active');
+  playChime();
+}
+
+
+
+function closePopup(e) {
+  if(e && e.target !== document.getElementById('popup-overlay')) return;
+  document.getElementById('popup-overlay').classList.remove('active');
+}
+
+// ==================== PASSPORT ====================
+function generatePassport() {
+  const name = document.getElementById('pilgrim-name').value.trim();
+  if(!name) { alert('الرجاء إدخال اسمك أولاً! ✍️'); return; }
+  playChime();
+  document.getElementById('passport-name-display').textContent = name.toUpperCase();
+
+  // Generate QR visual
+  const qr = document.getElementById('passport-qr');
+  qr.innerHTML = '';
+  const pattern = generateQRPattern();
+  pattern.forEach(on => {
+    const c = document.createElement('div');
+    c.className = 'qr-cell';
+    c.style.background = on ? '#1a1200' : '#FFF8E7';
+    qr.appendChild(c);
+  });
+
+  // MRZ
+  const mrz = name.toUpperCase().replace(/[^A-Z]/g,'').padEnd(20,'<').substring(0,20);
+  document.getElementById('passport-mrz').innerHTML = `P<SAU${mrz.padEnd(22,'<').substring(0,22)}<0<br>${generateNumbers(9)}SIT${generateNumbers(7)}M261231${generateNumbers(7)}<${generateNumbers(14)}<<`;
+
+  // Cert name too
+  document.getElementById('cert-name').textContent = name;
+
+  const pr = document.getElementById('passport-result');
+  pr.style.display = 'flex';
+  pr.style.justifyContent = 'center';
+  const card = document.getElementById('passport-card');
+  card.style.transform = 'scale(0.5) rotateY(90deg)';
+  card.style.opacity = '0';
+  card.style.transition = 'all 0.8s cubic-bezier(0.34,1.56,0.64,1)';
+  requestAnimationFrame(() => {
+    card.style.transform = 'scale(1) rotateY(0deg)';
+    card.style.opacity = '1';
+  });
+}
+
+function generateQRPattern() {
+  // 7x7 = 49 cells with finder patterns
+  const p = [];
+  for(let i=0;i<49;i++) {
+    const row = Math.floor(i/7), col = i%7;
+    const inFinder = (row<3&&col<3)||(row<3&&col>3)||(row>3&&col<3);
+    p.push(inFinder ? (row===0||row===2||col===0||col===2||(row===1&&col===1)) : Math.random()>0.5);
+  }
+  return p;
+}
+
+function generateNumbers(n) {
+  return Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+}
+
+// ==================== TAWAF ====================
+let tawafStep = 0;
+let tawafAngle = -90; // start at top (Hajar-e-Aswad position)
+const TAWAF_STEPS = 8; // steps per round
+const TAWAF_RADIUS_PCT = 42; // % of container
+
+const tawafDuas = [
+  "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً",
+  "رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا",
+  "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ",
+  "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ",
+  "اللَّهُمَّ اغْفِرْ وَارْحَمْ",
+  "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ",
+  "اللَّهُمَّ تَقَبَّلْ مِنَّا"
+];
+
+function takeTawafStep() {
+  if(tawafStep >= 7 * TAWAF_STEPS) return;
+  playTawafStep();
+  tawafStep++;
+  const totalAngle = (tawafStep / TAWAF_STEPS) * 360;
+  tawafAngle = -90 + totalAngle;
+  const arena = document.getElementById('tawaf-arena');
+  const W = arena.offsetWidth;
+  const cx = W / 2, cy = W / 2;
+  const r = W * TAWAF_RADIUS_PCT / 100;
+  const rad = tawafAngle * Math.PI / 180;
+  const px = cx + r * Math.cos(rad) - 18;
+  const py = cy + r * Math.sin(rad) - 18;
+  const pilgrim = document.getElementById('pilgrim-marker');
+  pilgrim.style.left = px + 'px';
+  pilgrim.style.top = py + 'px';
+  // Glow effect on kaaba
+  document.getElementById('kaaba-center').style.filter = 'drop-shadow(0 0 20px rgba(201,168,76,0.8))';
+  setTimeout(() => { document.getElementById('kaaba-center').style.filter = ''; }, 400);
+
+  const completedRounds = Math.floor(tawafStep / TAWAF_STEPS);
+  document.getElementById('tawaf-display').innerHTML = completedRounds + '<span style="font-size:1.5rem;color:rgba(201,168,76,0.4)">/7</span>';
+  // Dot
+  for(let i=1;i<=7;i++) {
+    document.getElementById('rdot-'+i).classList.toggle('done', i<=completedRounds);
+  }
+  // Round completed
+  if(tawafStep % TAWAF_STEPS === 0) {
+    const round = tawafStep / TAWAF_STEPS;
+    showTawafDua(round);
+    if(round === 7) completeTawaf();
+  }
+}
+
+function showTawafDua(round) {
+  playChime();
+  const dua = document.getElementById('tawaf-dua');
+  dua.style.display = 'block';
+  dua.innerHTML = `<strong style="color:var(--gold);">اكتمل الشوط ${round}! الحمد لله</strong><br><br>${tawafDuas[round-1]}`;
+  dua.style.animation = 'none';
+  dua.offsetHeight;
+  dua.style.animation = 'passportReveal 0.5s ease forwards';
+}
+
+function completeTawaf() {
+  setTimeout(() => {
+    playCelebrationSound();
+    playAllahuAkbar();
+    
+    showCelebration('🕋 اكتمل الطواف! 🕋\nالحمد لله!\nأتممت جميع الأشواط السبعة!');
+    confetti();
+    document.getElementById('tawaf-btn').disabled = true;
+    document.getElementById('tawaf-btn').textContent = '✅ اكتمل الطواف!';
+  }, 800);
+}
+
+function resetTawaf() {
+  tawafStep = 0;
+  tawafAngle = -90;
+  document.getElementById('tawaf-display').innerHTML = '0<span style="font-size:1.5rem;color:rgba(201,168,76,0.4)">/7</span>';
+  for(let i=1;i<=7;i++) document.getElementById('rdot-'+i).classList.remove('done');
+  const arena = document.getElementById('tawaf-arena');
+  const W = arena.offsetWidth;
+  const cx = W/2, cy = W/2;
+  const r = W * TAWAF_RADIUS_PCT / 100;
+  const rad = tawafAngle * Math.PI / 180;
+  const pilgrim = document.getElementById('pilgrim-marker');
+  pilgrim.style.left = (cx + r * Math.cos(rad) - 18) + 'px';
+  pilgrim.style.top = (cy + r * Math.sin(rad) - 18) + 'px';
+  document.getElementById('tawaf-dua').style.display = 'none';
+  document.getElementById('tawaf-btn').disabled = false;
+  document.getElementById('tawaf-btn').textContent = '🚶 اخطُ خطوة';
+}
+
+// Init pilgrim position
+window.addEventListener('load', () => {
+  setTimeout(resetTawaf, 3000);
+});
+
+// ==================== SA'I ====================
+let saiLap = 0;
+const SAI_STEPS = 7;
+
+const saiStories = [
+  "🏃 السعي سبعة مرات تذكرنا بقصة هاجر تسعى من الصفا إلى المروة للمرة الأولى، تبحث بيأس عن الماء لطفلها إسماعيل...",
+  "🔄 تعود من المروة إلى الصفا — لا ماء بعد، لكن إيمانها لا يتزعزع أبداً...",
+  "💧 في الشوط الثالث، ترى شيئاً يلمع في البعيد !",
+  "🌟 الشوط الرابع —. ثقتها بالله لا تهتز.",
+  "🤲 الشوط الخامس — تدعو: يا الله، لا أثق إلا بك!",
+  "✨ الشوط السادس — الأرض ترتجف تحت قدميها. شيء معجز على وشك الحدوث!",
+  "💦 زمزم! في شوطها السابع، ينبثق الماء من تحت قدمَي إسماعيل! الله أكبر!"
+];
+
+function takeSaiStep() {
+  if(saiLap >= SAI_STEPS) return;
+  playTawafStep();
+  saiLap++;
+  const progress = (saiLap / SAI_STEPS) * 100;
+  document.getElementById('sai-progress').style.width = progress + '%';
+  document.getElementById('sai-lap').textContent = saiLap;
+
+  const walker = document.getElementById('sai-walker');
+  const goingRight = saiLap % 2 === 1;
+  walker.style.left = goingRight ? '88%' : '5%';
+  walker.style.transform = `translateY(-50%) ${goingRight ? 'scaleX(1)' : 'scaleX(-1)'}`;
+  walker.textContent = goingRight ? '🧕' : '🧕';
+
+  document.getElementById('sai-dir').textContent = goingRight ? 'الاتجاه: الصفا ← المروة' : 'الاتجاه: المروة ← الصفا';
+  document.getElementById('sai-story').innerHTML = `<strong style="color:var(--gold);">الشوط ${saiLap}:</strong> ${saiStories[saiLap-1]}`;
+
+  // Add footprints
+  addFootprints(goingRight);
+  playChime();
+
+  if(saiLap >= SAI_STEPS) {
+    setTimeout(() => {
+      playCelebrationSound();
+      playChime();
+      
+      showCelebration("🌟 اكتمل السعي! 🌟\nما شاء الله!\nظهر ماء زمزم المبارك!");
+      confetti();
+      document.getElementById('sai-btn').disabled = true;
+      document.getElementById('sai-btn').textContent = '✅ اكتمل السعي!';
+    }, 1600);
+  }
+}
+
+function addFootprints(goRight) {
+  const fp = document.getElementById('sai-footprints');
+  for(let i=0;i<8;i++){
+    const f = document.createElement('div');
+    f.className = 'footprint';
+    f.textContent = i%2===0?'👣':'';
+    f.style.left = (goRight ? 10+i*11 : 85-i*11) + '%';
+    f.style.animationDelay = i*0.2+'s';
+    fp.appendChild(f);
+    setTimeout(()=>f.remove(), 2500+i*200);
+  }
+}
+
+function resetSai() {
+  saiLap = 0;
+  document.getElementById('sai-progress').style.width = '0%';
+  document.getElementById('sai-lap').textContent = '0';
+  document.getElementById('sai-walker').style.left = '5%';
+  document.getElementById('sai-walker').style.transform = 'translateY(-50%)';
+  document.getElementById('sai-dir').textContent = 'الاتجاه: الصفا ← المروة';
+  document.getElementById('sai-story').innerHTML = '<strong style="color:var(--gold);">✨ The Story of Hajar (عليها السلام)</strong><br><br>في الزمن البعيد، ترك النبي إبراهيم ﷺ زوجته هاجر وطفلها إسماعيل في وادي مكة. حين نفذ ماؤهم، ركضت الأم الوفية بين جبلَي الصفا والمروة بحثاً عن الماء. فأجابها الله ﷻ بإظهار بئر زمزم المباركة. نسعى هذا المسار تخليداً لذكراها.';
+  document.getElementById('sai-btn').disabled = false;
+  document.getElementById('sai-btn').textContent = '🚶 امشِ للأمام';
+}
+
+// ==================== JAMARAT ====================
+let jamaratScores = {small:0, mid:0, big:0};
+let selectedStone = null;
+let stonesLeft = 21;
+
+function initJamarat() {
+  const area = document.getElementById('stones-area');
+  area.innerHTML = '';
+  jamaratScores = {small:0, mid:0, big:0};
+  stonesLeft = 21;
+  for(let i=0;i<21;i++){
+    const s = document.createElement('div');
+    s.className = 'stone';
+    s.setAttribute('draggable','true');
+    s.setAttribute('data-id', i);
+    s.title = 'Drag to a pillar or click to select';
+    s.addEventListener('dragstart', e => {
+      selectedStone = s;
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    s.addEventListener('click', () => {
+      if(selectedStone === s) { selectedStone=null; s.style.boxShadow=''; return; }
+      if(selectedStone) selectedStone.style.boxShadow='';
+      selectedStone = s;
+      s.style.boxShadow='0 0 15px rgba(201,168,76,0.8)';
+    });
+    area.appendChild(s);
+  }
+  // Pillar drop zones
+  ['small','mid','big'].forEach(id => {
+    const p = document.getElementById('pillar-'+id);
+    p.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect='move'; });
+    p.addEventListener('drop', e => { e.preventDefault(); throwStone(id); });
+    p.addEventListener('click', () => { if(selectedStone) throwStone(id); });
+    document.getElementById('hits-'+id).textContent = '0';
+    p.classList.remove('hit');
+    // Reset pillar styling
+    p.style.pointerEvents = 'auto';
+    p.style.opacity = '1';
+    p.style.border = '';
+    p.style.boxShadow = '';
+  });
+  updateJamaratUI();
+}
+
+function throwStone(pillarId) {
+  const stone = selectedStone;
+  if(!stone || stone.classList.contains('thrown')) return;
+  
+  // Check if pillar already has 7 hits
+  if(jamaratScores[pillarId] >= 7) {
+    playTone(220, 0.2, 'square', 0.08);
+    return;
+  }
+  
+  const pillarEl = document.getElementById('pillar-'+pillarId);
+  const stoneRect = stone.getBoundingClientRect();
+  const pillarRect = pillarEl.getBoundingClientRect();
+
+  // Animate stone flying
+  const flying = document.createElement('div');
+  flying.className = 'flying-stone';
+  flying.style.cssText = `left:${stoneRect.left}px;top:${stoneRect.top}px;`;
+  document.body.appendChild(flying);
+  requestAnimationFrame(() => {
+    flying.style.transition = 'all 0.5s cubic-bezier(0.34,1.2,0.64,1)';
+    flying.style.left = pillarRect.left + pillarRect.width/2 - 18 + 'px';
+    flying.style.top = pillarRect.top + 20 + 'px';
+    flying.style.transform = 'scale(0.3)';
+    flying.style.opacity = '0';
+  });
+  setTimeout(() => flying.remove(), 600);
+
+  stone.classList.add('thrown');
+  selectedStone = null;
+  playStoneThrow();
+  playAllahuAkbar();
+  stonesLeft--;
+  jamaratScores[pillarId]++;
+
+  const hitCountEl = document.getElementById('hits-'+pillarId);
+  hitCountEl.textContent = jamaratScores[pillarId];
+  pillarEl.classList.add('hit');
+  
+  // Lock pillar at 7 hits
+  if(jamaratScores[pillarId] >= 7) {
+    pillarEl.style.pointerEvents = 'none';
+    pillarEl.style.opacity = '0.6';
+    pillarEl.style.border = '3px solid var(--emerald-glow)';
+    // Show completion glow
+    setTimeout(() => {
+      pillarEl.style.boxShadow = '0 0 30px var(--emerald-glow)';
+    }, 500);
+  }
+
+  // Flash pillar
+  pillarEl.style.transition='filter 0.3s';
+  pillarEl.style.filter='brightness(1.5) drop-shadow(0 0 10px rgba(201,168,76,0.8))';
+  setTimeout(()=>{pillarEl.style.filter='';},400);
+
+  // Impact particles
+  for(let i=0;i<6;i++){
+    const imp=document.createElement('div');
+    imp.style.cssText=`position:fixed;left:${pillarRect.left+pillarRect.width/2}px;top:${pillarRect.top+30}px;width:6px;height:6px;background:#C9A84C;border-radius:50%;pointer-events:none;z-index:1000;transition:all 0.6s ease;`;
+    document.body.appendChild(imp);
+    requestAnimationFrame(()=>{
+      const angle=(i/6)*Math.PI*2;
+      imp.style.transform=`translate(${Math.cos(angle)*40}px,${Math.sin(angle)*40-30}px)`;
+      imp.style.opacity='0';
+    });
+    setTimeout(()=>imp.remove(),700);
+  }
+  updateJamaratUI();
+
+  // Show "Allahu Akbar" text
+  const akbar=document.createElement('div');
+  akbar.textContent='الله أكبر!';
+  akbar.style.cssText=`position:fixed;left:${pillarRect.left}px;top:${pillarRect.top-20}px;font-family:'Amiri',serif;font-size:1.3rem;color:#F0D080;text-shadow:0 0 10px #C9A84C;pointer-events:none;z-index:1001;animation:confettiFall 1s ease forwards;`;
+  document.body.appendChild(akbar);
+  setTimeout(()=>akbar.remove(),1000);
+
+  if(jamaratScores.small===7 && jamaratScores.mid===7 && jamaratScores.big===7) {
+    setTimeout(()=>{
+      playCelebrationSound();
+      playAllahuAkbar();
+      
+      // === VOICE: Say "Allahu Akbar" out loud ===
+      if(window.speechSynthesis) {
+        const utterance = new SpeechSynthesisUtterance('Allahu Akbar! Masha Allah!');
+        utterance.rate = 0.9;
+        utterance.pitch = 1.1;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
+      }
+      
+      showCelebration('🪨 اكتملت الجمرات! 🪨\nالله أكبر!\nاكتمل رمي الجمرات!');
+      confetti();
+    },500);
+  }
+}
+
+function updateJamaratUI() {
+  document.getElementById('jamarat-score').textContent = 21-stonesLeft;
+  document.getElementById('score-p1').textContent = jamaratScores.small;
+  document.getElementById('score-p2').textContent = jamaratScores.mid;
+  document.getElementById('score-p3').textContent = jamaratScores.big;
+}
+
+function resetJamarat() { initJamarat(); }
+
+// ==================== QR CHALLENGES ====================
+const qrChallenges = [
+  {
+    icon:'🧠', title:'اختبار الحج', desc:'اختبر معلوماتك!',
+    type:'multiquiz',
+    data:{
+      questions: [
+        {
+          q:'ما أهم يوم في الحج؟',
+          opts:['يوم منى','يوم عرفة','يوم الطواف','يوم العيد'],
+          correct:1,
+          fact:'يوم عرفة بالغ الأهمية لدرجة أن النبي ﷺ قال: "الحج عرفة!"'
+        },
+        {
+          q:'ماذا يعني "الإحرام"؟',
+          opts:['الثياب البيضاء','الحالة المقدسة','وقت الصلاة','الحج'],
+          correct:1,
+          fact:'الإحرام يعني الدخول في حالة من الطهارة المقدسة. يرتدي الحجاج ثياباً بيضاء بسيطة إظهاراً للمساواة أمام الله.'
+        },
+        {
+          q:'كم مرة يسعى الحجاج بين الصفا والمروة؟',
+          opts:['5 مرات','7 مرات','9 مرات','11 مرة'],
+          correct:1,
+          fact:'يسعى الحجاج 7 مرات بين الصفا والمروة، على خطى هاجر (عليها السلام) في بحثها عن الماء لطفلها إسماعيل.'
+        },
+        {
+          q:'من الذي بنى الكعبة المشرفة؟',
+          opts:['النبي موسى (عليه السلام)','النبي إبراهيم (عليه السلام)','النبي محمد ﷺ','النبي عيسى (عليه السلام)'],
+          correct:1,
+          fact:'بنى النبي إبراهيم (عليه السلام) وابنه إسماعيل (عليه السلام) الكعبة معاً كأول بيت لله على وجه الأرض.'
+        },
+        {
+          q:'ما اسم البئر التي ظهرت لهاجر (عليها السلام)؟',
+          opts:['سلسبيل','زمزم','الكوثر','تسنيم'],
+          correct:1,
+          fact:'زمزم هو البئر المباركة التي ظهرت معجزةً حين ضرب جبريل الأرض بجناحه لإسماعيل الطفل.'
+        }
+      ]
+    }
+  },
+  {
+    icon:'📖', title:'حقائق الحج', desc:'معلومات رائعة عن الحج',
+    type:'fact',
+    data:{
+      facts:[
+        '🕋 يؤدي أكثر من 3 ملايين حاج فريضة الحج كل عام!',
+        '💧 ماء زمزم يتدفق منذ أكثر من 4000 عام',
+        '🤍 كلمة "الإحرام" تعني الدخول في حالة مقدسة',
+        '⭐ الحج هو الركن الخامس من أركان الإسلام',
+        '🌙 تُكسى الكعبة بكسوة جديدة كل عام في التاسع من ذي الحجة'
+      ]
+    }
+  },
+  {
+    icon:'🤲', title:'دعاء التلبية', desc:'دعاء رحلة الحج',
+    type:'dua',
+    data:{
+      arabic:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+      meaning:'لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك، لا شريك لك.'
+    }
+  },
+  {
+    icon:'🎯', title:'اختبار سريع', desc:'تحدٍ آخر!',
+    type:'multiquiz',
+    data:{
+      questions: [
+        {
+          q:'كم مرة يطوف الحجاج حول الكعبة في الطواف؟',
+          opts:['5 مرات','6 مرات','7 مرات','8 مرات'],
+          correct:2,
+          fact:'يتكوّن الطواف من 7 دورات عكس اتجاه عقارب الساعة حول الكعبة، تبدأ من الحجر الأسود.'
+        },
+        {
+          q:'كم حجرة يرمي الحاج على كل عمود في الجمرات؟',
+          opts:['5 حجرات','7 حجرات','10 حجرات','21 حجرة'],
+          correct:1,
+          fact:'يرمي الحجاج 7 حجرات على كل عمود من الأعمدة الثلاثة، أي 21 حجرة إجمالاً. يرمز ذلك لرفض الشيطان كما فعل إبراهيم (عليه السلام).'
+        },
+        {
+          q:'ماذا تعني كلمة "لبيك"؟',
+          opts:['شكراً','ها أنا ذا','ساعدني','السلام عليكم'],
+          correct:1,
+          fact:'"لبيك اللهم لبيك" تعني "ها أنا ذا يا الله، ها أنا ذا" — استجابة الحاج الفرحة لنداء الله.'
+        },
+        {
+          q:'كم يوماً تستغرق فريضة الحج؟',
+          opts:['3 أيام','5-6 أيام','7 أيام','10 أيام'],
+          correct:1,
+          fact:'تمتد شعائر الحج من اليوم الثامن إلى الثالث عشر من ذي الحجة، وإن كان كثير من الحجاج يبقون أطول لأداء العمرة.'
+        },
+        {
+          q:'ما الاسم العربي للحجر الأسود؟',
+          opts:['الحجر الأسود','الركن اليماني','مقام إبراهيم','الصفا'],
+          correct:0,
+          fact:'الحجر الأسود موضوع في الركن الشرقي من الكعبة المشرفة ويمثل نقطة بداية الطواف.'
+        }
+      ]
+    }
+  }
+];
+
+function initQR() {
+  const grid = document.getElementById('qr-grid');
+  grid.innerHTML = '';
+  qrChallenges.forEach((ch,i) => {
+    const card = document.createElement('div');
+    card.className = 'qr-card';
+    card.onclick = () => openQRChallenge(i);
+    // Generate QR visual
+    let qrCells = '';
+    for(let j=0;j<64;j++) {
+      const row=Math.floor(j/8),col=j%8;
+      const on=(row<3&&col<3&&(row===0||row===2||col===0||col===2||(row===1&&col===1)))||(row>4&&col>4&&(row===5||row===7||col===5||col===7||(row===6&&col===6)))||Math.random()>0.55;
+      qrCells+=`<div class="qr-pixel" style="background:${on?'#1a1200':'#FFF8E7'}"></div>`;
+    }
+    card.innerHTML = `
+      <div class="qr-code-visual">${qrCells}</div>
+      <div style="font-size:1.5rem;margin-bottom:8px">${ch.icon}</div>
+      <div class="qr-card-title">${ch.title}</div>
+      <div class="qr-card-desc">${ch.desc}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openQRChallenge(idx) {
+  playClickSound();
+  const ch = qrChallenges[idx];
+  let content = `<div class="popup-icon">${ch.icon}</div><div class="popup-title">${ch.title}</div>`;
+  
+  if(ch.type === 'multiquiz') {
+    // Multi-question quiz
+    content += '<div id="multiquiz-container">';
+    ch.data.questions.forEach((question, qIdx) => {
+      const factSafe = question.fact.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      content += `
+        <div class="quiz-question-block" style="margin-bottom:25px; padding:20px; background:rgba(201,168,76,0.05); border-radius:12px;">
+          <div class="quiz-question" style="font-size:1.1rem; margin-bottom:15px;">
+            <strong>السؤال ${qIdx + 1}:</strong> ${question.q}
+          </div>
+          <div class="quiz-options" id="quiz-opts-${idx}-${qIdx}">
+            ${question.opts.map((opt, i) => `
+              <button class="quiz-option" 
+                data-correct="${question.correct}" 
+                data-fact="${factSafe}" 
+                data-quiz="${idx}" 
+                data-question="${qIdx}"
+                onclick="checkMultiAnswer(this,${i},${question.correct},${idx},${qIdx})">
+                ${String.fromCharCode(65+i)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="feedback-${idx}-${qIdx}"></div>
+        </div>
+      `;
+    });
+    content += '</div>';
+    content += `<div style="text-align:center; margin-top:20px; font-size:1.3rem; color:var(--gold-light);">
+      النتيجة: <span id="quiz-score-${idx}">0</span>/${ch.data.questions.length}
+    </div>`;
+    
+  } else if(ch.type === 'quiz') {
+    content += `<div class="quiz-question">${ch.data.q}</div><div class="quiz-options">`;
+    ch.data.opts.forEach((opt,i) => {
+      const factSafe = ch.data.fact.replace(/"/g, '&quot;');
+      content += `<button class="quiz-option" data-correct="${ch.data.correct}" data-fact="${factSafe}" onclick="checkAnswer(this,${i},${ch.data.correct})">
+        ${String.fromCharCode(65+i)}. ${opt}</button>`;
+    });
+    content += '</div>';
+  } else if(ch.type === 'fact') {
+    content += '<div style="display:flex;flex-direction:column;gap:10px;">';
+    ch.data.facts.forEach(f => {
+      content += `<div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:12px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ivory);text-align:left;">${f}</div>`;
+    });
+    content += '</div>';
+  } else if(ch.type === 'dua') {
+    content += `
+      <div class="popup-arabic" style="font-size:1rem;line-height:2">${ch.data.arabic}</div>
+      <div class="popup-desc">${ch.data.meaning}</div>
+    `;
+    playChime();
+  }
+  document.getElementById('popup-content').innerHTML = content;
+  document.getElementById('popup-overlay').classList.add('active');
+}
+
+// Track scores for multiquiz
+let quizScores = {};
+
+function checkMultiAnswer(btn, chosen, correct, quizIdx, questionIdx) {
+  const fact = btn.dataset.fact || '';
+  const opts = document.querySelectorAll(`#quiz-opts-${quizIdx}-${questionIdx} .quiz-option`);
+  const feedbackDiv = document.getElementById(`feedback-${quizIdx}-${questionIdx}`);
+  
+  // Disable all options
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if(i === correct) o.classList.add('correct');
+    else if(i === chosen) o.classList.add('wrong');
+  });
+  
+  // Initialize score if needed
+  if(!quizScores[quizIdx]) quizScores[quizIdx] = 0;
+  
+  if(chosen === correct) {
+    quizScores[quizIdx]++;
+    playChime();
+    playCelebrationSound();
+    feedbackDiv.innerHTML = `
+      <div style="margin-top:12px;background:rgba(46,139,87,0.1);border:1px solid rgba(46,139,87,0.3);border-radius:10px;padding:12px;font-size:0.95rem;color:#90EE90;text-align:center;">
+        ✅ صحيح! ما شاء الله!<br><br>
+        <em style="color:rgba(255,255,255,0.7)">${fact}</em>
+      </div>
+    `;
+  } else {
+    playTone(220, 0.3, 'square', 0.08);
+    feedbackDiv.innerHTML = `
+      <div style="margin-top:12px;background:rgba(139,30,30,0.1);border:1px solid rgba(139,30,30,0.3);border-radius:10px;padding:12px;font-size:0.95rem;color:#FF9090;text-align:center;">
+        ❌ ليس صحيحاً — استمر في التعلم!<br><br>
+        <em style="color:rgba(255,255,255,0.7)">${fact}</em>
+      </div>
+    `;
+  }
+  
+  // Update score display
+  const scoreEl = document.getElementById(`quiz-score-${quizIdx}`);
+  if(scoreEl) scoreEl.textContent = quizScores[quizIdx];
+  
+  // Check if quiz complete
+  const ch = qrChallenges[quizIdx];
+  const totalAnswered = document.querySelectorAll(`#multiquiz-container .quiz-option:disabled`).length / ch.data.questions.length;
+  if(totalAnswered === ch.data.questions.length) {
+    setTimeout(() => {
+      if(quizScores[quizIdx] === ch.data.questions.length) {
+        showCelebration(`🏆 علامة كاملة! 🏆<br>ما شاء الله!<br>${quizScores[quizIdx]}/${ch.data.questions.length}`);
+        confetti();
+      } else {
+        showCelebration(`📊 انتهى الاختبار!<br>نتيجتك: ${quizScores[quizIdx]}/${ch.data.questions.length}<br>استمر في التعلم! 📚`);
+      }
+    }, 800);
+  }
+}
+
+function checkAnswer(btn, chosen, correct) {
+  const fact = btn.dataset.fact || '';
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if(i===correct) o.classList.add('correct');
+    else if(i===chosen) o.classList.add('wrong');
+  });
+  if(chosen===correct) {
+    playChime();
+    playCelebrationSound();
+    setTimeout(() => {
+      const factDiv = document.createElement('div');
+      factDiv.style.cssText='margin-top:15px;background:rgba(46,139,87,0.1);border:1px solid rgba(46,139,87,0.3);border-radius:10px;padding:12px;font-size:0.9rem;color:#90EE90;text-align:center;';
+      factDiv.innerHTML = "✅ صحيح! ما شاء الله!<br><br><em style=\"color:rgba(255,255,255,0.6)\">" + fact + "</em>";
+      document.querySelector('.quiz-options').after(factDiv);
+    }, 300);
+  } else {
+    playTone(220, 0.3, 'square', 0.08);
+    setTimeout(() => {
+      const factDiv = document.createElement('div');
+      factDiv.style.cssText='margin-top:15px;background:rgba(139,30,30,0.1);border:1px solid rgba(139,30,30,0.3);border-radius:10px;padding:12px;font-size:0.9rem;color:#FF9090;text-align:center;';
+      factDiv.innerHTML = 'Not quite — keep learning!<br><br><em style="color:rgba(255,255,255,0.6)">' + fact + '</em>';
+      document.querySelector('.quiz-options').after(factDiv);
+    }, 300);
+  }
+}
+
+// ==================== DUA WALL ====================
+const duaColors = ['#F0D080','#C9A84C','#90EE90','#FFD700','#E0C080','#D4AF37'];
+
+function submitDua() {
+  const text = document.getElementById('dua-text').value.trim();
+  if(!text) return;
+  playChime();
+  const scene = document.getElementById('dua-scene');
+  const dua = document.createElement('div');
+  dua.className = 'floating-dua';
+  dua.textContent = text;
+  dua.style.color = duaColors[Math.floor(Math.random()*duaColors.length)];
+  dua.style.left = (Math.random()*60+10) + '%';
+  dua.style.bottom = '80px';
+  dua.style.fontSize = (0.7+Math.random()*0.4) + 'rem';
+  scene.appendChild(dua);
+  setTimeout(() => dua.remove(), 6500);
+  document.getElementById('dua-text').value = '';
+
+  // Add sparkle at dua location
+  for(let i=0;i<5;i++) {
+    const sp=document.createElement('div');
+    sp.textContent='✦';
+    sp.style.cssText=`position:absolute;color:var(--gold);font-size:0.6rem;left:${Math.random()*100}%;bottom:${80+Math.random()*50}px;pointer-events:none;animation:duaFloat ${2+Math.random()*2}s ease forwards;animation-delay:${i*0.1}s;`;
+    scene.appendChild(sp);
+    setTimeout(()=>sp.remove(),4000);
+  }
+}
+
+function insertDua(text) {
+  document.getElementById('dua-text').value = text;
+  submitDua();
+}
+
+// ==================== PHOTO BOOTH ====================
+let webcamStream = null;
+
+async function enableCamera() {
+  console.log('Attempting to enable camera...');
+  
+  // First check if browser supports camera
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('❌ CAMERA NOT SUPPORTED\n\n' +
+          'Your browser doesn\'t support camera access.\n\n' +
+          '✅ SOLUTION:\n' +
+          '• Use Chrome, Firefox, or Edge\n' +
+          '• Use HTTPS or localhost (not file://)\n' +
+          '• Update your browser to latest version');
+    return;
+  }
+  
+  try {
+    console.log('Requesting camera permission...');
+    
+    // Request camera access
+    webcamStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: 'user',
+        width: { ideal: 640 },
+        height: { ideal: 480 }
+      }
+    });
+    
+    console.log('Camera permission granted!');
+    const video = document.getElementById('webcam-video');
+    video.srcObject = webcamStream;
+    
+    // Wait for video to be ready
+    video.onloadedmetadata = () => {
+      console.log('Video metadata loaded');
+      video.play().then(() => {
+        console.log('Video playing successfully');
+        
+        // Check if camera is actually showing video (not blocked/covered)
+        setTimeout(() => {
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(video, 0, 0);
+          
+          // Check if image is all black (covered lens)
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
+          let totalBrightness = 0;
+          for(let i = 0; i < data.length; i += 4) {
+            totalBrightness += (data[i] + data[i+1] + data[i+2]) / 3;
+          }
+          const avgBrightness = totalBrightness / (data.length / 4);
+          
+          console.log('Average brightness:', avgBrightness);
+          
+          if(avgBrightness < 5) {
+            alert('⚠️ CAMERA LENS BLOCKED!\n\n' +
+                  '❌ Your camera lens appears to be covered or closed.\n\n' +
+                  '✅ PLEASE CHECK:\n' +
+                  '1️⃣ Remove any camera cover/sticker\n' +
+                  '2️⃣ Open laptop camera lens cover\n' +
+                  '3️⃣ Check if camera is physically blocked\n' +
+                  '4️⃣ Make sure room has some light\n\n' +
+                  '💡 The camera is working, but it\'s seeing darkness!');
+          }
+        }, 1000);
+        
+        video.style.display = 'block';
+        document.getElementById('camera-placeholder').style.display = 'none';
+        playClickSound();
+      }).catch(err => {
+        console.error('Video play error:', err);
+        alert('⚠️ Could not start video\n\n' + err.message);
+      });
+    };
+    
+  } catch(e) {
+    console.error('Camera error:', e);
+    console.error('Error name:', e.name);
+    console.error('Error message:', e.message);
+    
+    let errorMsg = '🎥 CAMERA ACCESS ERROR\n\n';
+    
+    if (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError') {
+      errorMsg += '❌ PERMISSION DENIED\n\n';
+      errorMsg += 'This can happen if:\n';
+      errorMsg += '• You clicked "Block" or "Deny"\n';
+      errorMsg += '• Camera permission was previously blocked\n';
+      errorMsg += '• Browser security settings block camera\n\n';
+      errorMsg += '✅ HOW TO FIX:\n\n';
+      errorMsg += '1️⃣ Look for 🎥 or 🔒 icon in address bar\n';
+      errorMsg += '2️⃣ Click it and select "Allow" for camera\n';
+      errorMsg += '3️⃣ Refresh this page (Press F5)\n';
+      errorMsg += '4️⃣ Click "ENABLE CAMERA" again\n\n';
+      errorMsg += '📱 On Mobile: Go to browser settings and allow camera for this site\n\n';
+      errorMsg += '🖥️ On Desktop: Settings → Privacy → Camera → Allow';
+    } else if (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError') {
+      errorMsg += '❌ NO CAMERA FOUND\n\n';
+      errorMsg += '✅ PLEASE CHECK:\n';
+      errorMsg += '• Is webcam connected?\n';
+      errorMsg += '• Is camera turned on?\n';
+      errorMsg += '• Try different USB port\n';
+      errorMsg += '• Check Device Manager (Windows)\n';
+      errorMsg += '• Close apps using camera (Zoom, Skype, Teams)';
+    } else if (e.name === 'NotReadableError' || e.name === 'TrackStartError') {
+      errorMsg += '❌ CAMERA IN USE\n\n';
+      errorMsg += '✅ SOLUTION:\n';
+      errorMsg += '1️⃣ Close other apps using camera:\n';
+      errorMsg += '   • Zoom, Skype, Teams, Discord\n';
+      errorMsg += '   • Other browser tabs with camera\n';
+      errorMsg += '2️⃣ Restart your browser\n';
+      errorMsg += '3️⃣ Try again';
+    } else if (e.name === 'OverconstrainedError') {
+      errorMsg += '❌ CAMERA SETTINGS ERROR\n\n';
+      errorMsg += '✅ Your camera doesn\'t support requested settings.\n';
+      errorMsg += 'Trying again with basic settings...';
+      
+      // Try again with simpler constraints
+      setTimeout(() => {
+        navigator.mediaDevices.getUserMedia({video: true})
+          .then(stream => {
+            webcamStream = stream;
+            const video = document.getElementById('webcam-video');
+            video.srcObject = stream;
+            video.play();
+            video.style.display = 'block';
+            document.getElementById('camera-placeholder').style.display = 'none';
+          })
+          .catch(err => alert('Still failed: ' + err.message));
+      }, 1000);
+    } else {
+      errorMsg += '❌ UNKNOWN ERROR\n\n';
+      errorMsg += 'Error: ' + e.name + '\n';
+      errorMsg += 'Message: ' + e.message + '\n\n';
+      errorMsg += '✅ TRY:\n';
+      errorMsg += '• Use Chrome or Firefox\n';
+      errorMsg += '• Use HTTPS or localhost\n';
+      errorMsg += '• Check browser permissions\n';
+      errorMsg += '• Restart browser';
+    }
+    
+    alert(errorMsg);
+  }
+}
+
+function capturePhoto() {
+  console.log('Capturing photo...');
+  const video = document.getElementById('webcam-video');
+  const canvas = document.getElementById('photo-canvas');
+  
+  // Check if video is playing
+  if(video.style.display === 'none' || !video.srcObject) {
+    alert('⚠️ Please enable camera first!\n\nClick "📸 ENABLE CAMERA" button.');
+    return;
+  }
+  
+  // Check if video has loaded
+  if(video.readyState < 2) {
+    alert('⏳ Camera is still loading...\n\nPlease wait a moment and try again.');
+    return;
+  }
+  
+  console.log('Video dimensions:', video.videoWidth, 'x', video.videoHeight);
+  
+  // Flash effect
+  const flash = document.createElement('div');
+  flash.style.cssText = 'position:fixed;inset:0;background:white;z-index:9999;pointer-events:none;';
+  document.body.appendChild(flash);
+  setTimeout(() => {
+    flash.style.transition = 'opacity 0.3s';
+    flash.style.opacity = '0';
+    setTimeout(() => flash.remove(), 300);
+  }, 50);
+  
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  const ctx = canvas.getContext('2d');
+  
+  // Draw video frame
+  ctx.drawImage(video, 0, 0);
+  
+  // Add glowing golden border
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 10;
+  ctx.shadowBlur = 20;
+  ctx.shadowColor = '#C9A84C';
+  ctx.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+  
+  // Add overlay text bar
+  ctx.fillStyle='rgba(0,0,0,0.7)';
+  ctx.fillRect(0, canvas.height-70, canvas.width, 70);
+  
+  // Add text with glow
+  ctx.font='bold 28px "Cinzel Decorative", serif';
+  ctx.fillStyle='#F0D080';
+  ctx.textAlign='center';
+  ctx.shadowBlur = 10;
+  ctx.shadowColor = '#C9A84C';
+  ctx.fillText('⭐ حاج / حاجة المستقبل ⭐', canvas.width/2, canvas.height-25);
+  
+  // Show canvas with animated border, hide video
+  canvas.style.display='block';
+  canvas.style.border = '5px solid var(--gold)';
+  canvas.style.boxShadow = '0 0 30px var(--gold), inset 0 0 30px rgba(201,168,76,0.2)';
+  canvas.style.borderRadius = '10px';
+  canvas.style.animation = 'borderGlow 2s ease-in-out infinite';
+  video.style.display='none';
+  
+  playCelebrationSound();
+  playChime();
+  console.log('Photo captured successfully!');
+}
+
+function downloadPhoto() {
+  const canvas = document.getElementById('photo-canvas');
+  
+  // If no photo captured yet, capture first
+  if(canvas.style.display==='none') { 
+    alert('⚠️ No photo captured yet!\n\nPlease:\n1. Click "📸 ENABLE CAMERA"\n2. Click "✨ Capture Photo"\n3. Then save');
+    return;
+  }
+  
+  console.log('Downloading photo...');
+  const link = document.createElement('a');
+  link.download = 'my-hajj-journey-' + Date.now() + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  playChime();
+  
+  // Show success message
+  setTimeout(() => {
+    alert('✅ Photo saved!\n\nCheck your Downloads folder for:\n' + link.download);
+  }, 100);
+}
+
+// ==================== CERTIFICATE ====================
+function updateCertificate() {
+  const name = document.getElementById('pilgrim-name').value.trim() ||
+               document.getElementById('passport-name-display').textContent;
+  if(name && name!=='—') {
+    document.getElementById('cert-name').textContent = name;
+  }
+  const now = new Date();
+  document.getElementById('cert-date').textContent =
+    now.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});
+  playChime();
+}
+
+function downloadCertificate() {
+  const cert = document.getElementById('certificate');
+  // Simple print approach
+  const win = window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <title>Hajj Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      body{margin:0;background:#12100a;display:flex;align-items:center;justify-content:center;min-height:100vh;}
+      ${document.querySelector('style').textContent}
+    </style>
+    </head><body><div class="cert-display" style="margin:20px auto;">${cert.innerHTML}</div>
+    <script>setTimeout(()=>window.print(),1000)<\/script>
+    </body></html>`);
+  win.document.close();
+  playChime();
+}
+
+// ==================== CELEBRATION ====================
+function showCelebration(text) {
+  const el = document.getElementById('celebration');
+  document.getElementById('celebration-text').textContent = text;
+  el.classList.add('active');
+  setTimeout(()=>el.classList.remove('active'), 5000);
+}
+
+function confetti() {
+  const colors = ['#C9A84C','#F0D080','#1A5C3A','#2E8B57','#FFD700','#FFF8E7'];
+  for(let i=0;i<80;i++) {
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}vw;top:0;background:${colors[Math.floor(Math.random()*colors.length)]};width:${Math.random()*10+5}px;height:${Math.random()*10+5}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*2}s;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5500);
+  }
+}
+
+
+// ==================== SUMOU SPARKLES ====================
+function initSumouSparkles() {
+  const container = document.getElementById('sumou-sparkles-container');
+  if (!container) return;
+  const sparkleChars = ['✦', '✧', '⋆', '★', '✨', '◆', '✵'];
+  for (let i = 0; i < 12; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sumou-sparkle';
+    sp.textContent = sparkleChars[i % sparkleChars.length];
+    const leftPct = 5 + (i / 12) * 90;
+    sp.style.cssText = `
+      left: ${leftPct}%;
+      top: ${Math.random() * 100}%;
+      animation-duration: ${2.5 + Math.random() * 3}s;
+      animation-delay: ${Math.random() * 4}s;
+      font-size: ${0.6 + Math.random() * 0.7}rem;
+    `;
+    container.appendChild(sp);
+  }
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  initJamarat();
+  initQR();
+  updateCertificate();
+  initDuaStars();
+  initSumouSparkles();
+});
+
+function initDuaStars() {
+  const area = document.getElementById('dua-stars-around');
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');
+    const angle=(i/12)*Math.PI*2;
+    const r=110;
+    const cx=250,cy=150;
+    s.textContent='✦';
+    s.style.cssText=`position:absolute;left:${cx+r*Math.cos(angle)-8}px;top:${cy+r*Math.sin(angle)-8}px;color:rgba(201,168,76,${Math.random()*0.4+0.2});font-size:${Math.random()*8+8}px;animation:starTwinkle ${Math.random()*3+2}s ease-in-out infinite;animation-delay:${Math.random()*3}s;`;
+    area.appendChild(s);
+  }
+}
+
+// ==================== KEYBOARD SUPPORT ====================
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') closePopup();
+});
+</script>
+</body>
+</html>
